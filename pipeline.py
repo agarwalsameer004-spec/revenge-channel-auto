@@ -26,6 +26,7 @@ import os
 import random
 import re
 import subprocess
+import sys
 import textwrap
 import time
 
@@ -38,7 +39,17 @@ from PIL import Image, ImageDraw, ImageFont
 # Google Cloud TTS ("google") stays fully wired and is the better voice; flip
 # TTS_PROVIDER to "google" once GOOGLE_TTS_API_KEY exists. "elevenlabs" also
 # still works but its free tier (10,000 chars) cannot finish one long video.
-TTS_PROVIDER = os.environ.get("TTS_PROVIDER", "edge").strip().lower()
+# Default provider is piper: a local neural model. Nothing leaves the runner
+# at synthesis time, so Microsoft's rate limiting (close code 1006, which
+# silently produced a 3-second opening line) cannot happen. Set TTS_PROVIDER
+# to edge / google / elevenlabs to switch back.
+TTS_PROVIDER = os.environ.get("TTS_PROVIDER", "piper").strip().lower()
+PIPER_VOICE = os.environ.get("PIPER_VOICE", "hi_IN-rohan-medium").strip()
+PIPER_DATA_DIR = os.environ.get("PIPER_DATA_DIR", "piper_voices").strip()
+# >1.0 is slower. Documentary narration reads better a shade under natural.
+PIPER_LENGTH_SCALE = float(os.environ.get("PIPER_LENGTH_SCALE", "1.0"))
+PIPER_SENTENCE_SILENCE = float(
+    os.environ.get("PIPER_SENTENCE_SILENCE", "0.35"))
 
 # Default is the Hindi voice: this channel narrates in Hindi with English
 # subtitles burned over it. Set EDGE_VOICE_NAME in the repo to override
@@ -162,13 +173,36 @@ def synthesise_beats(beats, out_dir):
     parts = []
     for i, (text, keywords) in enumerate(beats):
         path = os.path.join(out_dir, f"beat_{i:03d}.mp3")
-        align, clean, _ = narration.synthesise(
-            text, path, generate_voice, work_dir=out_dir)
+        if TTS_PROVIDER == "piper":
+            # narration.py splices per-sentence segments to fake prosody out of
+            # edge-tts, at 24 kHz, using SSML rate/pitch tags. Piper has no
+            # SSML, runs at 22.05 kHz and has usable prosody of its own, so the
+            # beat is synthesised whole instead of spliced.
+            clean = narration.strip_pauses(text)
+            align = generate_voice(clean, path)
+        else:
+            align, clean, _ = narration.synthesise(
+                text, path, generate_voice, work_dir=out_dir)
         # The real file length, not the splice arithmetic: the mp3 encoder pads
         # the tail, and footage slots are cut against the file that actually
         # plays. Word timings come from the splice; a beat's SLOT comes from
         # the file. They differ by tens of milliseconds, never more.
         dur = media_duration(path)
+
+        # A beat far shorter than its text means segments came back with no
+        # audio and got spliced in as silence. That is not a wobble to ride
+        # out: run 46 produced 3.0s for a 195-character opening line and would
+        # have published it. Measured Hindi runs about 14 chars/sec, so this
+        # floor sits at roughly a third of that -- slack enough never to fire
+        # on a fast read, tight enough to catch a beat that is mostly silence.
+        floor = len(clean) / 40.0
+        if dur < floor:
+            raise SystemExit(
+                f"Beat {i+1} produced {dur:.1f}s of audio for {len(clean)} "
+                f"characters (expected at least {floor:.1f}s). The voice "
+                f"returned little or no audio. Refusing to build a video with "
+                f"a silent beat in it.")
+
         parts.append({"path": path, "text": clean, "keywords": keywords,
                       "align": align, "dur": dur})
         print(f"  beat {i+1:2d}/{len(beats)}: {dur:5.1f}s  ({len(clean)} chars)")
@@ -447,6 +481,8 @@ def generate_voice(text, out_path, rate=None, volume=None, pitch=None):
             f"Aborting: this run has asked for {_TTS_CHARS_USED} characters of "
             f"narration, over the {TTS_CHAR_BUDGET} budget. Something is looping."
         )
+    if TTS_PROVIDER == "piper":
+        return piper_tts(text, out_path)
     if TTS_PROVIDER == "edge":
         return edge_tts_synth(text, out_path, rate=rate, volume=volume, pitch=pitch)
     if TTS_PROVIDER == "google":
@@ -456,6 +492,57 @@ def generate_voice(text, out_path, rate=None, volume=None, pitch=None):
     if not ELEVENLABS_API_KEY:
         raise SystemExit("ELEVENLABS_API_KEY is not set (TTS_PROVIDER=elevenlabs).")
     return elevenlabs_tts(text, out_path)
+
+
+_PIPER_READY = False
+
+
+def ensure_piper_voice():
+    """Fetch the voice once per run. The only network call piper ever makes."""
+    global _PIPER_READY
+    if _PIPER_READY:
+        return os.path.join(PIPER_DATA_DIR, PIPER_VOICE + ".onnx")
+    os.makedirs(PIPER_DATA_DIR, exist_ok=True)
+    model = os.path.join(PIPER_DATA_DIR, PIPER_VOICE + ".onnx")
+    if not os.path.exists(model):
+        print(f"  downloading piper voice {PIPER_VOICE} ...")
+        for attempt in range(1, 4):
+            try:
+                subprocess.run(
+                    [sys.executable, "-m", "piper.download_voices",
+                     "--download-dir", PIPER_DATA_DIR, PIPER_VOICE],
+                    check=True, timeout=600)
+                break
+            except (subprocess.CalledProcessError,
+                    subprocess.TimeoutExpired) as exc:
+                if attempt == 3:
+                    raise SystemExit(
+                        f"Could not download piper voice {PIPER_VOICE}: {exc}")
+                time.sleep(5 * attempt)
+    if not os.path.exists(model):
+        raise SystemExit(f"piper voice {PIPER_VOICE} missing after download.")
+    _PIPER_READY = True
+    return model
+
+
+def piper_tts(text, out_path):
+    """Local neural narration. Returns None: piper reports no word timings,
+    so beats that need captions must carry an English "subtitle" instead."""
+    model = ensure_piper_voice()
+    wav = out_path + ".piper.wav"
+    subprocess.run(
+        [sys.executable, "-m", "piper", "-m", model,
+         "--data-dir", PIPER_DATA_DIR,
+         "--length-scale", f"{PIPER_LENGTH_SCALE}",
+         "--sentence-silence", f"{PIPER_SENTENCE_SILENCE}",
+         "-f", wav, "--", text],
+        check=True, timeout=900)
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-i", wav,
+         "-codec:a", "libmp3lame", "-b:a", "192k", out_path],
+        check=True, timeout=300)
+    os.remove(wav)
+    return None
 
 
 def elevenlabs_tts(text, out_path):

@@ -1,10 +1,13 @@
 name: Publish YouTube Video
 
 on:
-  schedule:
-    # 2x/week (Tue + Fri, 10:00 UTC). Deliberately not higher: the constraint
-    # is script research, not quota. Growing the channel beats flooding it.
-    - cron: '0 10 * * 2,5'
+  # SCHEDULE HELD. Manual phase: videos are built and reviewed one at a time
+  # before anything is allowed to publish on its own. While these lines stay
+  # commented out nothing can auto-publish, so the unresolved "Commit updated
+  # queue" bug cannot cause a duplicate upload.
+  # To resume twice-weekly publishing, uncomment the two lines below.
+  # schedule:
+  #   - cron: '0 10 * * 2,5'
   workflow_dispatch: {}
 
 # The final step pushes the updated queue back to the repo. Without this the

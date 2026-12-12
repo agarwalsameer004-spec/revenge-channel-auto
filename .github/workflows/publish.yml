@@ -43,7 +43,11 @@ jobs:
           # Google Cloud TTS is the better voice but Google Cloud India requires
           # a INR 1,000 prepayment before the free tier unlocks. To switch:
           # add GOOGLE_TTS_API_KEY as a secret and set TTS_PROVIDER to google.
-          TTS_PROVIDER: edge
+          # piper: a local neural model, downloaded once per run. No network
+          # at synthesis time, so Microsoft's rate limiting cannot silently
+          # return empty audio the way it did on runs 46 and 47.
+          TTS_PROVIDER: piper
+          PIPER_VOICE: hi_IN-rohan-medium
           # Upload visibility. Unset -> the pipeline defaults to public.
           # Set the YT_PRIVACY secret to 'unlisted' or 'private' to hold a
           # new format back until it has been watched once.

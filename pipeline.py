@@ -40,7 +40,10 @@ from PIL import Image, ImageDraw, ImageFont
 # still works but its free tier (10,000 chars) cannot finish one long video.
 TTS_PROVIDER = os.environ.get("TTS_PROVIDER", "edge").strip().lower()
 
-EDGE_VOICE_NAME = os.environ.get("EDGE_VOICE_NAME", "").strip()
+# Default is the Hindi voice: this channel narrates in Hindi with English
+# subtitles burned over it. Set EDGE_VOICE_NAME in the repo to override
+# (e.g. hi-IN-SwaraNeural for a female voice, or an en-US name).
+EDGE_VOICE_NAME = os.environ.get("EDGE_VOICE_NAME", "hi-IN-MadhurNeural").strip()
 EDGE_RATE = os.environ.get("EDGE_RATE", "-5%").strip()
 
 # Upload visibility. Defaults to public so the scheduled runs behave as before;
@@ -1047,19 +1050,43 @@ def main():
 
     if CAPTIONS:
         import captions as cap
-        cards = []
-        for p, (start, _) in zip(parts, spans):
-            words = cap.words_from_alignment(p["text"], p["align"])
-            if not words:
-                # No word timings: apportion across the beat rather than drop
-                # captions entirely.
-                ws, n, t = [], len(p["text"].split()), 0.0
-                for w in p["text"].split():
-                    d = p["dur"] / max(n, 1)
-                    ws.append((w, t, t + d)); t += d
-                words = ws
+
+        # A beat may carry a "subtitle" that is burned INSTEAD of its narration.
+        # Two reasons. First, the burned-in font (DejaVu) contains no Devanagari
+        # glyphs AT ALL -- Hindi narration burned as captions renders as a row of
+        # empty boxes, verified by rendering it. Second, English subtitles over
+        # Hindi audio are readable to more of this audience than either alone.
+        overrides = [(b.get("subtitle") or "") if isinstance(b, dict) else ""
+                     for b in (item.get("beats") or [])]
+        overrides += [""] * (len(parts) - len(overrides))
+
+        def even_spread(text, dur):
+            """Spread text evenly across a beat. Used when no word-level timing
+            exists -- always true for a translation, which has no alignment to
+            the audio it sits over."""
+            toks = text.split()
+            step = dur / max(len(toks), 1)
+            return [(w, i * step, (i + 1) * step) for i, w in enumerate(toks)]
+
+        cards, unrenderable = [], set()
+        for i, (p, (start, _)) in enumerate(zip(parts, spans)):
+            sub = overrides[i] if i < len(overrides) else ""
+            if sub:
+                words = even_spread(sub, p["dur"])
+            else:
+                words = cap.words_from_alignment(p["text"], p["align"])
+                if not words:
+                    words = even_spread(p["text"], p["dur"])
+            unrenderable |= {c for w, _, _ in words for c in w if ord(c) > 0x24F}
             words = [(w, start + a, start + b) for w, a, b in words]
             cards.extend(cap.group_words(words))
+
+        if unrenderable:
+            print("  !! CAPTION WARNING: text contains characters DejaVu cannot "
+                  "render; they will burn in as empty boxes: "
+                  + "".join(sorted(unrenderable))[:40])
+            print("     Add a per-beat \"subtitle\" in English, or install a "
+                  "font with those glyphs and change captions.py.")
 
         # A card already carries its own words in large type. Burning the
         # narration over it says the same thing twice and fights the graphic.

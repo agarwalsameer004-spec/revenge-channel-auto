@@ -1,375 +1,191 @@
 [
   {
-    "id": "04_generic_bioequivalence",
-    "title": "What Your Generic Medicine Had To Prove — And What It Didn't",
-    "description": "Two strips. Same salt. Very different prices. Here is exactly what the cheaper one had to prove before it could be sold in India — and what it did not.\n\nThis video is about rules and published data. It is not medical advice, and nothing in it is a reason to stop taking medicine your doctor prescribed.\n\nSOURCES\n• ICH M13A, Bioequivalence for Immediate-Release Solid Oral Dosage Forms (adopted 23 July 2024)\n• ICH M9, BCS-Based Biowaivers (adopted 20 November 2019)\n• US FDA, Statistical Approaches to Establishing Bioequivalence\n• Gazette of India, G.S.R. 327(E), 3 April 2017 — Drugs and Cosmetics (Ninth Amendment) Rules, 2017\n• New Drugs and Clinical Trials Rules, 2019 (G.S.R. 227(E), 19 March 2019)\n• Drugs and Cosmetics Rules, 1945 — CDSCO compilation, September 2024\n• CDSCO, Guidelines for Bioavailability & Bioequivalence Studies, March 2005\n• Davit et al., Annals of Pharmacotherapy, 2009;43(10):1583–97",
-    "used": true,
+    "id": "02-same-salt-different-price",
+    "title": "₹40 ya ₹300 — Ek Hi Salt, Do Alag Daam? | DPCO 2013",
+    "description": "Ek hi salt, ek hi strength — phir daam alag kyun? Iska jawab quality mein nahi, law mein hai. DPCO 2013 ka ceiling price formula, scheduled vs non-scheduled medicines, aur wo 8% wholesaler margin jo asal mein law mein hai hi nahi.\n\nSources:\n- Drugs (Prices Control) Order 2013 - paras 4(1), 7, 8(1), 12(1), 20(1)\n- NLEM 2022 notified as Schedule-I: S.O. 5249(E) dated 11.11.2022\n- PIB PRID 1858931 (13.09.2022) - NLEM 2022 announced with 384 medicines\n- Dept of Pharmaceuticals Annual Report 2025-26, Table 7.1\n- S.O. 5690(E) dated 17.10.2026 - 30% trade margin cap, effective 09.11.2026\n- Order dated 27.02.2019 / PIB PRID 1566632 - 2019 pilot, 42 drugs\n\nYeh video regulation samjhane ke liye hai. Yeh medical advice nahi hai. Apni dawa band mat kijiye aur apne aap mat badliye - apne doctor ya registered pharmacist se baat kijiye.",
+    "used": false,
     "thumb": {
-      "kicker": "India · generic medicines",
-      "number": "2 OF 4",
+      "kicker": "DPCO 2013",
+      "number": "₹40 vs ₹300",
       "lines": [
-        "CLASSES NEED",
-        "A HUMAN",
-        "STUDY"
-      ],
-      "document": {
-        "heading": [
-          "Gazette of India",
-          "G.S.R. 327(E)"
-        ],
-        "figure": "3 April 2017",
-        "sign_label": "category II and category IV",
-        "circle": true
-      }
+        "SAME SALT",
+        "SAME STRENGTH",
+        "WHY THE GAP?"
+      ]
     },
     "beats": [
       {
         "keywords": [
-          "blister pack tablets",
           "pharmacy counter",
-          "medicine strips close up",
-          "indian pharmacy shelves"
+          "medicine shop",
+          "chemist"
         ],
-        "text": "Two strips of tablets. [[0.8]] Same salt. Same strength. Same number of tablets. One costs a fraction of what the other costs. And the person holding both of them asks the chemist the same question that gets asked in every medical shop in this country, every single day. [[1.0]] Is it the same? [[1.2]] The honest answer is not yes. [[0.6]] And it is not no.",
+        "text": "काउंटर पर रोज़ वही सवाल आता है। एक ही salt. एक ही strength. फिर एक strip चालीस रुपये की, और दूसरी तीन सौ की — ऐसा क्यों? आज इसका असली जवाब देखते हैं। और जवाब quality में नहीं है। जवाब law में है।",
+        "subtitle": "Same salt. Same strength. One strip forty rupees, the other three hundred. Why? The answer is not in quality. It is in the law."
+      },
+      {
+        "keywords": [
+          "government document",
+          "law book"
+        ],
+        "text": "India में हर दवा की कीमत control नहीं होती। Control सिर्फ़ उन दवाओं पर है जो National List of Essential Medicines में आती हैं। अभी NLEM 2022 लागू है। Health Ministry ने इसे 384 medicines के साथ announce किया था। Price control आज 388 drugs और 935 formulations पर काम कर रहा है। बाक़ी सब, उससे बाहर।",
+        "card": {
+          "type": "number",
+          "figure": "935",
+          "caption": "FORMULATIONS UNDER PRICE CONTROL",
+          "source": "Dept of Pharmaceuticals, Annual Report 2025-26"
+        },
+        "subtitle": "Not every medicine in India is price controlled. Only those on the National List of Essential Medicines. NLEM 2022 is in force. The Health Ministry announced it with 384 medicines. Price control today runs across 388 drugs and 935 formulations."
+      },
+      {
+        "keywords": [
+          "calculator",
+          "spreadsheet"
+        ],
+        "text": "जो दवा इस list में है, उसे कहते हैं scheduled formulation. उसका ceiling price सरकार एक formula से निकालती है। उस molecule के सारे brands जिनका market share एक percent या उससे ऊपर है, उनके price to retailer का simple average. फिर उसमें सोलह percent retailer margin जोड़ा जाता है. ये सोलह percent DPCO के paragraph सात में लिखा है. और याद रखिए, ceiling price MRP नहीं है. Paragraph आठ कहता है, MRP बराबर ceiling price जोड़ local taxes.",
         "card": {
           "type": "compare",
-          "title": "Same salt. Same strength.",
+          "title": "HOW A CEILING PRICE IS BUILT",
           "items": [
             {
-              "label": "Brand",
-              "display": "Higher price",
+              "label": "Average price to retailer, brands >=1% share",
+              "display": "P(s)",
+              "weight": 0.84,
+              "colour": "WHITE"
+            },
+            {
+              "label": "Plus 16% retailer margin (DPCO para 7)",
+              "display": "x 1.16",
+              "weight": 1.0,
+              "colour": "RED"
+            }
+          ]
+        },
+        "subtitle": "A medicine on that list is a scheduled formulation. Its ceiling price comes from a formula: the simple average price to retailer of every brand with one percent market share or more, plus a sixteen percent retailer margin. That sixteen percent is DPCO paragraph 7. And a ceiling price is not the MRP. Paragraph 8 says MRP equals ceiling price plus local taxes."
+      },
+      {
+        "keywords": [
+          "government office",
+          "official desk",
+          "stamp document"
+        ],
+        "text": "यहाँ ध्यान दीजिए। Ceiling price का मतलब है maximum. Fixed price नहीं. Paragraph बारह साफ़ कहता है, company उस ceiling के बराबर या उससे कम, किसी भी price पर बेच सकती है. यानी एक ही scheduled दवा पर अलग-अलग दाम, पूरी तरह क़ानूनी हैं.",
+        "subtitle": "Note this carefully. A ceiling price is a maximum, not a fixed price. Paragraph 12 says a company may sell at or below that ceiling. Different prices for the same scheduled medicine are completely lawful."
+      },
+      {
+        "keywords": [
+          "medicine boxes",
+          "pharmacy shelf"
+        ],
+        "text": "अब असली बात। जो दवा NLEM में नहीं है, वो non-scheduled है. और उसका launch price पूरी तरह free है. DPCO में कहीं नहीं लिखा कि एक नई non-scheduled दवा किस क़ीमत पर launch होगी. कोई benchmark नहीं. कोई formula नहीं. Control सिर्फ़ इतना है, paragraph बीस, कि बारह महीने में MRP दस percent से ज़्यादा नहीं बढ़ सकती. मतलब, बढ़ोतरी पर लगाम है. शुरुआत पर नहीं.",
+        "card": {
+          "type": "rows",
+          "title": "TWO DIFFERENT RULES",
+          "rows": [
+            {
+              "label": "Scheduled - ceiling price formula",
+              "value": "CAPPED",
+              "colour": "WHITE"
+            },
+            {
+              "label": "Non-scheduled - launch price",
+              "value": "FREE",
+              "colour": "AMBER"
+            },
+            {
+              "label": "Non-scheduled - annual increase",
+              "value": "+10% MAX",
+              "colour": "WHITE"
+            }
+          ],
+          "total": {
+            "label": "DPCO 2013, para 20(1)",
+            "value": "+10%",
+            "colour": "RED"
+          }
+        },
+        "subtitle": "Now the real point. A medicine not on the list is non-scheduled, and its launch price is completely free. Nothing in DPCO says what a new non-scheduled medicine may launch at. No benchmark. No formula. The only control is paragraph 20: MRP cannot rise more than ten percent in twelve months. The increase is capped. The starting point is not."
+      },
+      {
+        "keywords": [
+          "two medicine strips",
+          "price tag"
+        ],
+        "text": "तो चालीस और तीन सौ का फ़र्क़ ज़्यादातर यहीं से आता है. सस्ती दवा ग़लत नहीं है. महँगी दवा illegal नहीं है. दोनों एक ही क़ानून के अंदर खड़ी हैं.",
+        "subtitle": "So the gap between forty and three hundred mostly comes from here. The cheap medicine is not wrong. The expensive one is not illegal. Both stand inside the same law."
+      },
+      {
+        "keywords": [
+          "warehouse boxes",
+          "distribution"
+        ],
+        "text": "और एक बात जो हर chemist को पता होनी चाहिए. DPCO में retailer margin लिखा है, सोलह percent, scheduled formulations पर. लेकिन wholesaler margin DPCO में कहीं नहीं है. पूरे order में एक भी जगह नहीं. जो आठ percent आप सुनते आए हैं, वो trade practice है. Law नहीं.",
+        "card": {
+          "type": "compare",
+          "title": "WHO GETS A MARGIN IN LAW?",
+          "items": [
+            {
+              "label": "Retailer - DPCO para 7",
+              "display": "16%",
               "weight": 1.0,
               "colour": "RED"
             },
             {
-              "label": "Generic",
-              "display": "Lower price",
-              "weight": 0.28,
-              "colour": "GREEN"
-            }
-          ]
-        }
-      },
-      {
-        "keywords": [
-          "government document stamp",
-          "official gazette paper",
-          "legal document close up",
-          "archive files"
-        ],
-        "text": "The honest answer is that there is a specific thing the cheaper strip had to prove before it was allowed to be sold. [[0.9]] There is a number attached to it. And in India, that requirement applies to two of the four categories that medicines are sorted into. [[1.4]] Not all four. None of that is hidden. It is written in a gazette notification from April two thousand and seventeen that anyone can download. [[0.8]] Almost nobody has read it. Today we are going to read it."
-      },
-      {
-        "keywords": [
-          "pharmaceutical factory machine",
-          "tablet press manufacturing",
-          "pills production line",
-          "laboratory equipment"
-        ],
-        "text": "Start with the thing most people get wrong. When a company makes a generic version of a medicine, it is not copying a recipe. [[0.7]] It does not get the original manufacturer's formula. It does not get their machines, their suppliers, or their tablet press. It gets one thing: the name of the active molecule."
-      },
-      {
-        "keywords": [
-          "tablet dissolving in water",
-          "powder chemistry laboratory",
-          "microscope close up",
-          "scientist mixing"
-        ],
-        "text": "Everything else, the generic manufacturer works out on its own. The binder that holds the tablet together. The coating. The filler that makes up most of the tablet's weight. The compression force. The particle size of the drug itself. [[1.0]] So the tablet is genuinely a different object. Same molecule inside. Different everything else. And that matters, because the molecule does not do anything while it is still a tablet. [[0.8]] It has to dissolve. It has to cross the wall of your intestine. It has to reach your blood."
-      },
-      {
-        "keywords": [
-          "blood sample vial",
-          "medical laboratory testing",
-          "scientist pipette",
-          "clinical research"
-        ],
-        "text": "A tablet that dissolves too slowly delivers less drug. [[0.5]] One that dissolves too fast can deliver a sharper peak than intended. So the question regulators actually ask is not, is it the same tablet. [[0.9]] It is: does the same amount of drug reach the blood, at the same speed? That question has a name. Bioequivalence."
-      },
-      {
-        "keywords": [
-          "data graph screen",
-          "scientific chart analysis",
-          "laboratory monitor",
-          "research data"
-        ],
-        "text": "To answer it, you need to measure two things in actual human beings. The first is how much drug gets into the blood in total. On a graph of drug concentration against time, that is the area underneath the curve. In the literature it is written as A U C. The second is how high the concentration peaks, and that is written as C max. [[0.6]] A U C tells you the total dose that arrived. Cmax tells you how hard it hit.",
-        "card": {
-          "type": "rows",
-          "title": "What a bioequivalence study measures",
-          "rows": [
-            {
-              "label": "AUC  —  total drug that reached the blood",
-              "value": "how much",
+              "label": "Wholesaler - not in DPCO at all",
+              "display": "NONE",
+              "weight": 0.1,
               "colour": "WHITE"
-            },
-            {
-              "label": "Cmax  —  the highest concentration",
-              "value": "how hard",
-              "colour": "WHITE"
-            },
-            {
-              "label": "Same volunteers take both products",
-              "value": "crossover",
-              "colour": "AMBER"
             }
           ]
-        }
+        },
+        "subtitle": "And one thing every chemist should know. DPCO sets a retailer margin: sixteen percent, on scheduled formulations. But a wholesaler margin appears nowhere in DPCO. Not once in the whole order. The eight percent you have always heard is trade practice, not law."
       },
       {
         "keywords": [
-          "blood draw clinical",
-          "hospital volunteer study",
-          "medical research clinic",
-          "nurse taking sample"
+          "hospital corridor",
+          "pharmacy"
         ],
-        "text": "Now, how do you compare two products on those numbers without the comparison being ruined by the fact that people are different from each other? [[0.8]] You use the same people for both. A bioequivalence study is usually a crossover. [[0.7]] A volunteer takes the generic. You draw blood at intervals and plot the curve. Then, after a gap long enough for the drug to clear completely, the same volunteer takes the original product, and you plot that curve too. Same body. Same liver. Same gut. [[0.9]] The only thing that changed is the tablet."
-      },
-      {
-        "keywords": [
-          "regulation document",
-          "official seal stamp",
-          "government building",
-          "law book pages"
-        ],
-        "text": "Here is the standard, and it is the same sentence in Washington, in Amsterdam, at the World Health Organization, and in C D S C O's own guidance in Delhi. [[0.9]] The ninety percent confidence interval for the ratio of the two products, on both A U C and Cmax, must fall between eighty point zero zero percent and one hundred twenty five point zero zero percent.",
-        "card": {
-          "type": "number",
-          "figure": "80.00 – 125.00%",
-          "caption": "The whole confidence interval must fit inside",
-          "source": "ICH M13A  ·  US FDA  ·  EMA  ·  WHO  ·  CDSCO 2005 guidance"
-        }
-      },
-      {
-        "keywords": [
-          "confused person thinking",
-          "question mark concept",
-          "pharmacy customer",
-          "reading label"
-        ],
-        "text": "Now. [[1.0]] Almost everybody who hears that number for the first time hears it as: so a generic can be twenty percent weaker, or twenty five percent stronger. [[1.2]] That reading is wrong, and it is worth understanding exactly why, because this single misunderstanding is the source of most of the distrust. Two reasons."
-      },
-      {
-        "keywords": [
-          "mathematics equations",
-          "calculator numbers",
-          "statistics chart",
-          "scientific calculation"
-        ],
-        "text": "The first is that eighty and one hundred twenty five are not two different sized allowances. [[0.7]] They are the same allowance. The calculation is done on logarithms, and on that scale the two limits sit at exactly the same distance from one hundred, in opposite directions. The lopsided look of twenty and twenty five is an artefact of converting back to ordinary percentages at the end. Nothing about the rule is lopsided."
-      },
-      {
-        "keywords": [
-          "statistical analysis screen",
-          "data scientist working",
-          "research chart",
-          "laboratory report"
-        ],
-        "text": "The second reason matters more. [[1.0]] The rule does not say the result must land between eighty and one hundred twenty five. It says the entire confidence interval must fit inside that range. A confidence interval is a measure of how unsure you are. [[0.6]] A sloppy study with few volunteers and noisy data produces a wide interval, and a wide interval will not fit. [[0.8]] To squeeze the whole interval inside those limits, your result has to sit close to one hundred, and your study has to be good enough to prove it. [[1.0]] A product that really delivered twenty percent less drug would produce an interval reaching well below eighty. [[0.7]] It would fail."
-      },
-      {
-        "keywords": [
-          "research papers stack",
-          "scientific journal",
-          "medical library",
-          "data archive"
-        ],
-        "text": "That is the theory. [[0.8]] Theory is not evidence. What actually happens? The United States Food and Drug Administration answered this about its own approvals. Researchers from the agency's generic drugs office reviewed two thousand and seventy bioequivalence studies for oral generic products approved over twelve years, from nineteen ninety six to two thousand and seven. [[1.0]] Here is what they found.",
-        "card": {
-          "type": "rows",
-          "title": "FDA review of 2,070 bioequivalence studies, 1996–2007",
-          "rows": [
-            {
-              "label": "Average difference — total absorption",
-              "value": "3.56%",
-              "colour": "GREEN"
-            },
-            {
-              "label": "Average difference — peak concentration",
-              "value": "4.35%",
-              "colour": "GREEN"
-            },
-            {
-              "label": "Studies under 10% difference (AUC)",
-              "value": "97.6%",
-              "colour": "GREEN"
-            },
-            {
-              "label": "Approved in the United States — not India",
-              "value": "note",
-              "colour": "AMBER"
-            }
-          ]
-        }
-      },
-      {
-        "keywords": [
-          "american flag government",
-          "fda building",
-          "regulatory office",
-          "international document"
-        ],
-        "text": "The average difference between the generic and the original, on total drug absorbed, was three point five six percent. On peak concentration, four point three five percent. [[0.9]] And the spread: for total absorption, ninety seven point six percent of those studies came in under a ten percent difference. [[0.7]] Just over two percent exceeded ten percent. So the rule permits a window. [[0.6]] In practice, products land nowhere near its edges. [[1.4]] Now the part that most people quoting this study leave out. That is American data. [[0.8]] It tells you what the science can do. [[0.9]] It does not tell you what happened to the strip in your hand."
-      },
-      {
-        "keywords": [
-          "india government building",
-          "official registry office",
-          "stamped paperwork",
-          "administrative files"
-        ],
-        "text": "To know what happened to the strip in your hand, you have to follow how a medicine gets licensed in this country. [[0.8]] And India has two gates, not one. The first gate is central. Under the New Drugs and Clinical Trials Rules of two thousand and nineteen, a drug is legally a new drug for four years from the date the central authority first permitted it. [[0.7]] Some categories are new forever. Modified release formulations. Novel delivery systems. Vaccines. Products made from living cells."
-      },
-      {
-        "keywords": [
-          "calendar time passing",
-          "clock office",
-          "document transfer",
-          "filing cabinet"
-        ],
-        "text": "While a drug is still a new drug, anyone who wants to make their own version applies centrally, to the Drugs Controller General of India. [[0.9]] And the schedule of data they must submit includes, in plain words, bioavailability or bioequivalence studies for oral dosage forms. So within those first four years, the answer is clean. [[0.6]] A generic of an oral medicine had to prove bioequivalence, and a central authority reviewed the proof. [[1.3]] Then the four years end. [[0.9]] And the file moves."
-      },
-      {
-        "keywords": [
-          "map of india",
-          "state government office",
-          "bureaucracy paperwork",
-          "office corridor"
-        ],
-        "text": "After four years, a company wanting to manufacture that same molecule does not go to Delhi. [[0.7]] It applies to the licensing authority of its own state. Around thirty six state and union territory authorities. [[0.6]] Different offices, different capacity, same rulebook. And here is the part worth sitting with. [[1.0]] Before April two thousand and seventeen, at that second gate, there was no bioequivalence requirement at all. Not a weak one. [[0.7]] Not a loophole. Simply no clause requiring it.",
+        "text": "और अभी, सत्रह अक्टूबर दो हज़ार छब्बीस को, NPPA ने एक order निकाला. एस ओ पाँच हज़ार छह सौ नब्बे ई. एक सौ सैंतीस non-scheduled anti-cancer drugs पर trade margin तीस percent cap कर दिया गया. नौ नवंबर से लागू. दो हज़ार उन्नीस में यही चीज़ बयालीस दवाओं पर pilot के तौर पर हुई थी. अब एक सौ सैंतीस पर. एक चीज़ ध्यान से समझिए, ये तीस percent MRP पर है, PTR पर नहीं. Order के अपने example में, PTS सत्तर, तो maximum MRP सौ.",
         "card": {
           "type": "headlines",
           "items": [
             {
-              "headline": "Before April 2017: no bioequivalence clause at the state gate",
-              "source": "Drugs and Cosmetics Rules, 1945",
-              "highlight": "no bioequivalence clause"
-            },
-            {
-              "headline": "3 April 2017 — G.S.R. 327(E) adds the requirement",
+              "headline": "S.O. 5690(E) - 17 October 2026",
               "source": "Gazette of India",
-              "highlight": "3 April 2017"
+              "highlight": "17 October 2026"
             },
             {
-              "headline": "Applies to oral dosage forms in BCS category II and IV",
-              "source": "Rules 74(q), 74B(8), 76(10), 78(r), 78A(9)",
-              "highlight": "category II and IV"
+              "headline": "137 non-scheduled anti-cancer drugs",
+              "source": "",
+              "highlight": "137"
+            },
+            {
+              "headline": "Trade margin capped at 30% of MRP",
+              "source": "",
+              "highlight": "30% of MRP"
+            },
+            {
+              "headline": "Effective 9 November 2026",
+              "source": "",
+              "highlight": "9 November 2026"
             }
           ]
-        }
+        },
+        "subtitle": "And just now, on the seventeenth of October 2026, NPPA issued an order: S.O. 5690(E). Trade margin on 137 non-scheduled anti-cancer drugs capped at thirty percent, effective the ninth of November. In 2019 the same thing was piloted on forty-two drugs. Now it is 137. Understand this carefully: the thirty percent is on MRP, not on price to retailer. In the order's own example, price to stockist seventy gives a maximum MRP of one hundred."
       },
       {
         "keywords": [
-          "gazette notification document",
-          "legal text close up",
-          "official stamp paper",
-          "printed regulation"
+          "pharmacy counter",
+          "medicine"
         ],
-        "text": "That changed on the third of April, two thousand and seventeen, with a gazette notification numbered G S R three two seven E. It did two things. [[0.8]] It wrote a definition into the rules, of something called the Biopharmaceutics Classification System. And it added one sentence, identically, into five different rules covering every kind of state manufacturing licence. The sentence says the applicant shall submit the result of a bioequivalence study along with the application, for oral dosage forms of drugs in category two and category four of that classification system. [[1.4]] Category two. And category four. There are four categories."
-      },
-      {
-        "keywords": [
-          "chemistry beaker dissolving",
-          "laboratory solubility test",
-          "scientist examining",
-          "molecular model"
-        ],
-        "text": "Before anyone decides this is a scandal, understand why those two categories were chosen. [[0.8]] Because the choice is not arbitrary, and it is not lazy. It is the single most defensible line they could have drawn. The classification sorts drug molecules on two properties. Solubility: will the full dose dissolve in a glass of water's worth of fluid, across the range of acidity your gut actually has? [[0.6]] And permeability: once dissolved, does it cross the intestinal wall easily?",
-        "card": {
-          "type": "rows",
-          "title": "Four categories, one dividing line",
-          "rows": [
-            {
-              "label": "Category I  —  dissolves well, absorbs well",
-              "value": "biowaiver",
-              "colour": "GREEN"
-            },
-            {
-              "label": "Category III  —  dissolves well, absorbs poorly",
-              "value": "biowaiver",
-              "colour": "GREEN"
-            },
-            {
-              "label": "Category II  —  dissolves poorly",
-              "value": "study required",
-              "colour": "AMBER"
-            },
-            {
-              "label": "Category IV  —  poor at both",
-              "value": "study required",
-              "colour": "AMBER"
-            }
-          ]
-        }
-      },
-      {
-        "keywords": [
-          "dissolution testing apparatus",
-          "quality control laboratory",
-          "pharmaceutical testing",
-          "lab technician"
-        ],
-        "text": "Two properties, high or low, gives four categories. [[0.9]] Category one is high and high. Category two is poorly soluble. Category three is poorly permeable. Category four is poor at both. Now, the logic. [[1.0]] If a drug dissolves completely and almost instantly, and crosses the gut wall easily, then the tablet around it stops mattering. [[0.7]] It has already released everything it had before absorption begins. You can show that with a dissolution test in a laboratory, and you do not need volunteers. Internationally that shortcut has a name, a biowaiver, and it is available to categories one and three."
-      },
-      {
-        "keywords": [
-          "tablet coating machine",
-          "powder particles microscope",
-          "pharmaceutical formulation",
-          "production quality"
-        ],
-        "text": "Categories two and four cannot have it. [[0.8]] When a drug dissolves poorly, how fast it dissolves is the thing that decides how much gets absorbed. And how fast it dissolves depends on the formulation. [[0.6]] Particle size. Coating. Excipients. For those drugs, a different tablet really can mean a different dose reaching the blood. [[1.2]] So the two thousand and seventeen rule targets exactly the drugs where formulation matters most, and exempts exactly the ones where it provably does not. [[0.8]] Whoever drafted it understood the pharmacology."
-      },
-      {
-        "keywords": [
-          "pharmacy shelf medicines",
-          "hand holding tablet strip",
-          "medicine stock room",
-          "chemist shop"
-        ],
-        "text": "So where does that leave the strip in your hand? [[1.0]] If the molecule is still inside its four year window, or is a modified release form, a bioequivalence study was required and centrally reviewed. If it is past four years and falls in category two or four, a study was required, submitted to a state licensing authority. [[1.2]] And if it is past four years and falls in category one or three, there is no statutory bioequivalence requirement. [[0.8]] Dissolution testing, yes. A study in human volunteers, no."
-      },
-      {
-        "keywords": [
-          "laboratory timer test",
-          "dissolution bath equipment",
-          "checklist clipboard",
-          "inspection documents"
-        ],
-        "text": "Now, that is defensible. [[0.7]] The science says those are the drugs where the tablet matters least. But notice what the international version of that shortcut requires. [[0.9]] Under the international guideline, a biowaiver is not automatic for being in category one. You must show the product dissolves at least eighty five percent within fifteen to thirty minutes, at three different acidity levels, and for category three the excipients must closely match the original. [[1.0]] It is a test you have to pass. Not a category you get to belong to. And the Indian rules do not say who decides which category a drug sits in. [[0.8]] There is no published national list attached to the clause."
-      },
-      {
-        "keywords": [
-          "empty archive shelf",
-          "search no results",
-          "library empty",
-          "blank page document"
-        ],
-        "text": "There is one more thing, and it is the honest end of this story. [[0.9]] Remember the American study. Two thousand and seventy products, average difference under four percent. That number exists because a regulator reviewed its own decisions and published the result. [[1.3]] There is no Indian equivalent. [[0.8]] Not a hidden one. Not a classified one. As far as a careful search of the published literature can establish, it has not been done, or it has not been released.",
+        "text": "Jan Aushadhi का formula अलग है. Top three branded medicines के average price का maximum पचास percent. और आख़िरी बात, जो सबसे ज़रूरी है. क़ीमत का फ़र्क़ quality का certificate नहीं है, न सस्ती दवा के ख़िलाफ़, न महँगी दवा के पक्ष में. इस video की वजह से अपनी दवा बंद मत कीजिए, और अपने आप बदलिए मत. ये regulation समझने के लिए है, prescription बदलने के लिए नहीं.",
         "card": {
           "type": "number",
-          "figure": "2 of 4",
-          "caption": "Categories that need a bioequivalence study in India",
-          "source": "G.S.R. 327(E), 3 April 2017 · as in CDSCO's compilation of the Rules, Sept 2024"
-        }
-      },
-      {
-        "keywords": [
-          "doctor consulting patient",
-          "pharmacist advising customer",
-          "medical consultation",
-          "healthcare professional"
-        ],
-        "text": "So the honest position is this. [[0.7]] The rule is scientifically well aimed. The gap in it is real, documented, and narrower than it first looks. [[0.9]] And the study that would tell us whether the gap matters in practice has not been published. [[1.4]] Which brings me to the only thing I want you to take from this. Nothing here is a reason to stop taking your medicine. [[0.9]] An untreated condition is a certain harm. A theoretical difference in absorption, in a category chosen because formulation barely affects it, is not. [[0.7]] If anything in this video worries you about something you take, the person to ask is your doctor or your pharmacist, not a comment section."
-      },
-      {
-        "keywords": [
-          "closing document folder",
-          "pharmacy at dusk",
-          "paper archive",
-          "stamped certificate"
-        ],
-        "text": "What this is, is an answer to the question at the counter. [[1.0]] Not, yes it is the same. Not, no it is not. [[0.8]] It is: here is exactly what it had to prove. [[0.6]] Here is what it did not. [[1.0]] And here is the document where both of those are written down. [[1.2]] The paperwork told you first. [[0.8]] It usually does."
+          "figure": "50-80%",
+          "caption": "JAN AUSHADHI VS BRANDED",
+          "source": "Dept of Pharmaceuticals, Annual Report 2025-26"
+        },
+        "subtitle": "Jan Aushadhi uses a different formula: a maximum of fifty percent of the average price of the top three branded medicines. And finally, the most important thing. A difference in price is not a certificate of quality, neither against the cheaper medicine nor in favour of the expensive one. Do not stop your medicine because of this video, and do not switch it on your own. This is here to explain regulation, not to change a prescription."
       }
     ]
   }

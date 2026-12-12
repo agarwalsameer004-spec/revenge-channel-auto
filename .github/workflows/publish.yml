@@ -19,7 +19,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    # A ~17-minute video takes roughly 45 min to render on a 2-core runner.
+    # A ~4-minute video builds in well under 30 min on a 2-core runner.
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
@@ -57,7 +57,6 @@ jobs:
           GOOGLE_VOICE_NAME: ${{ secrets.GOOGLE_VOICE_NAME }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

@@ -2,7 +2,7 @@
   {
     "id": "02-same-salt-different-price",
     "title": "₹40 ya ₹300 — Ek Hi Salt, Do Alag Daam? | DPCO 2013",
-    "description": "Ek hi salt, ek hi strength — phir daam alag kyun? Iska jawab quality mein nahi, law mein hai. DPCO 2013 ka ceiling price formula, scheduled vs non-scheduled medicines, aur wo 8% wholesaler margin jo asal mein law mein hai hi nahi.\n\nSources:\n- Drugs (Prices Control) Order 2013 - paras 4(1), 7, 8(1), 12(1), 20(1)\n- NLEM 2022 notified as Schedule-I: S.O. 5249(E) dated 11.11.2022\n- PIB PRID 1858931 (13.09.2022) - NLEM 2022 announced with 384 medicines\n- Dept of Pharmaceuticals Annual Report 2025-26, Table 7.1\n- S.O. 5690(E) dated 17.10.2026 - 30% trade margin cap, effective 09.11.2026\n- Order dated 27.02.2019 / PIB PRID 1566632 - 2019 pilot, 42 drugs\n\nYeh video regulation samjhane ke liye hai. Yeh medical advice nahi hai. Apni dawa band mat kijiye aur apne aap mat badliye - apne doctor ya registered pharmacist se baat kijiye.",
+    "description": "Ek hi salt, ek hi strength — phir daam alag kyun? Iska jawab quality mein nahi, law mein hai. DPCO 2013 ka ceiling price formula, scheduled vs non-scheduled medicines, aur wo 8% wholesaler margin jo asal mein law mein hai hi nahi.\n\nSources:\n- Drugs (Prices Control) Order 2013 - paras 4(1), 7, 8(1), 12(1), 20(1)\n- NLEM 2022 notified as Schedule-I: S.O. 5249(E) dated 11.11.2022\n- PIB PRID 1858931 (13.09.2022) - NLEM 2022 announced with 384 medicines\n- Dept of Pharmaceuticals Annual Report 2025-26, Table 7.1\n- S.O. 5690(E) dated 17.10.2026 - 30% trade margin cap, effective 09.11.2026\n- Order dated 27.02.2019 / PIB PRID 1566632 - 2019 pilot, 42 drugs\n\nYeh video regulation samjhane ke liye hai. Yeh medical advice nahi hai. Apni dawa band mat kijiye aur apne aap mat badliye - apne doctor ya registered pharmacist se baat kijiye.\n\nNarration voice: hi_IN-rohan-medium (Piper), trained on the IndicTTS dataset from IIT Madras. With thanks.",
     "used": false,
     "thumb": {
       "kicker": "DPCO 2013",
@@ -15,19 +15,28 @@
     },
     "beats": [
       {
-        "keywords": [
-          "pharmacy counter",
-          "medicine shop",
-          "chemist"
-        ],
         "text": "काउंटर पर रोज़ वही सवाल आता है। एक ही salt. एक ही strength. फिर एक strip चालीस रुपये की, और दूसरी तीन सौ की — ऐसा क्यों? आज इसका असली जवाब देखते हैं। और जवाब quality में नहीं है। जवाब law में है।",
-        "subtitle": "Same salt. Same strength. One strip forty rupees, the other three hundred. Why? The answer is not in quality. It is in the law."
+        "subtitle": [
+          "The same question comes to the counter every day.",
+          "Same salt.",
+          "Same strength.",
+          "One strip forty rupees, the other three hundred. Why?",
+          "Today, the real answer.",
+          "The answer is not in quality.",
+          "It is in the law."
+        ],
+        "scene": {
+          "type": "statement",
+          "kicker": "THE COUNTER QUESTION",
+          "lines": [
+            "SAME SALT.",
+            "SAME STRENGTH.",
+            "WHY TWO PRICES?"
+          ],
+          "accent": 2
+        }
       },
       {
-        "keywords": [
-          "government document",
-          "law book"
-        ],
         "text": "India में हर दवा की कीमत control नहीं होती। Control सिर्फ़ उन दवाओं पर है जो National List of Essential Medicines में आती हैं। अभी NLEM 2022 लागू है। Health Ministry ने इसे 384 medicines के साथ announce किया था। Price control आज 388 drugs और 935 formulations पर काम कर रहा है। बाक़ी सब, उससे बाहर।",
         "card": {
           "type": "number",
@@ -35,13 +44,16 @@
           "caption": "FORMULATIONS UNDER PRICE CONTROL",
           "source": "Dept of Pharmaceuticals, Annual Report 2025-26"
         },
-        "subtitle": "Not every medicine in India is price controlled. Only those on the National List of Essential Medicines. NLEM 2022 is in force. The Health Ministry announced it with 384 medicines. Price control today runs across 388 drugs and 935 formulations."
+        "subtitle": [
+          "Not every medicine in India is price controlled.",
+          "Only those on the National List of Essential Medicines.",
+          "NLEM 2022 is in force.",
+          "The Health Ministry announced it with 384 medicines.",
+          "Price control today runs across 388 drugs and 935 formulations.",
+          "Everything else is outside it."
+        ]
       },
       {
-        "keywords": [
-          "calculator",
-          "spreadsheet"
-        ],
         "text": "जो दवा इस list में है, उसे कहते हैं scheduled formulation. उसका ceiling price सरकार एक formula से निकालती है। उस molecule के सारे brands जिनका market share एक percent या उससे ऊपर है, उनके price to retailer का simple average. फिर उसमें सोलह percent retailer margin जोड़ा जाता है. ये सोलह percent DPCO के paragraph सात में लिखा है. और याद रखिए, ceiling price MRP नहीं है. Paragraph आठ कहता है, MRP बराबर ceiling price जोड़ local taxes.",
         "card": {
           "type": "compare",
@@ -61,22 +73,37 @@
             }
           ]
         },
-        "subtitle": "A medicine on that list is a scheduled formulation. Its ceiling price comes from a formula: the simple average price to retailer of every brand with one percent market share or more, plus a sixteen percent retailer margin. That sixteen percent is DPCO paragraph 7. And a ceiling price is not the MRP. Paragraph 8 says MRP equals ceiling price plus local taxes."
+        "subtitle": [
+          "A medicine on that list is a scheduled formulation.",
+          "Its ceiling price comes from a formula:",
+          "the simple average price to retailer of every brand with one percent market share or more,",
+          "plus a sixteen percent retailer margin.",
+          "That sixteen percent is DPCO paragraph 7.",
+          "And a ceiling price is not the MRP.",
+          "Paragraph 8 says MRP equals ceiling price plus local taxes."
+        ]
       },
       {
-        "keywords": [
-          "government office",
-          "official desk",
-          "stamp document"
-        ],
         "text": "यहाँ ध्यान दीजिए। Ceiling price का मतलब है maximum. Fixed price नहीं. Paragraph बारह साफ़ कहता है, company उस ceiling के बराबर या उससे कम, किसी भी price पर बेच सकती है. यानी एक ही scheduled दवा पर अलग-अलग दाम, पूरी तरह क़ानूनी हैं.",
-        "subtitle": "Note this carefully. A ceiling price is a maximum, not a fixed price. Paragraph 12 says a company may sell at or below that ceiling. Different prices for the same scheduled medicine are completely lawful."
+        "subtitle": [
+          "Note this carefully.",
+          "A ceiling price is a maximum,",
+          "not a fixed price.",
+          "Paragraph 12 says a company may sell at or below that ceiling.",
+          "Different prices for the same scheduled medicine are completely lawful."
+        ],
+        "scene": {
+          "type": "statement",
+          "kicker": "DPCO 2013 · PARA 12",
+          "lines": [
+            "CEILING PRICE",
+            "= MAXIMUM",
+            "NOT A FIXED PRICE"
+          ],
+          "accent": 1
+        }
       },
       {
-        "keywords": [
-          "medicine boxes",
-          "pharmacy shelf"
-        ],
         "text": "अब असली बात। जो दवा NLEM में नहीं है, वो non-scheduled है. और उसका launch price पूरी तरह free है. DPCO में कहीं नहीं लिखा कि एक नई non-scheduled दवा किस क़ीमत पर launch होगी. कोई benchmark नहीं. कोई formula नहीं. Control सिर्फ़ इतना है, paragraph बीस, कि बारह महीने में MRP दस percent से ज़्यादा नहीं बढ़ सकती. मतलब, बढ़ोतरी पर लगाम है. शुरुआत पर नहीं.",
         "card": {
           "type": "rows",
@@ -104,21 +131,36 @@
             "colour": "RED"
           }
         },
-        "subtitle": "Now the real point. A medicine not on the list is non-scheduled, and its launch price is completely free. Nothing in DPCO says what a new non-scheduled medicine may launch at. No benchmark. No formula. The only control is paragraph 20: MRP cannot rise more than ten percent in twelve months. The increase is capped. The starting point is not."
+        "subtitle": [
+          "Now the real point.",
+          "A medicine not on the list is non-scheduled,",
+          "and its launch price is completely free.",
+          "Nothing in DPCO says what a new non-scheduled medicine may launch at.",
+          "No benchmark.",
+          "No formula.",
+          "The only control is paragraph 20: MRP cannot rise more than ten percent in twelve months.",
+          "The increase is capped.",
+          "The starting point is not."
+        ]
       },
       {
-        "keywords": [
-          "two medicine strips",
-          "price tag"
-        ],
         "text": "तो चालीस और तीन सौ का फ़र्क़ ज़्यादातर यहीं से आता है. सस्ती दवा ग़लत नहीं है. महँगी दवा illegal नहीं है. दोनों एक ही क़ानून के अंदर खड़ी हैं.",
-        "subtitle": "So the gap between forty and three hundred mostly comes from here. The cheap medicine is not wrong. The expensive one is not illegal. Both stand inside the same law."
+        "subtitle": [
+          "So the gap between forty and three hundred mostly comes from here.",
+          "The cheap medicine is not wrong.",
+          "The expensive one is not illegal.",
+          "Both stand inside the same law."
+        ],
+        "scene": {
+          "type": "compare_two",
+          "left": "CHEAPER BRAND",
+          "right": "COSTLIER BRAND",
+          "left_figure": "₹40",
+          "right_figure": "₹300",
+          "verdict": "SAME LAW"
+        }
       },
       {
-        "keywords": [
-          "warehouse boxes",
-          "distribution"
-        ],
         "text": "और एक बात जो हर chemist को पता होनी चाहिए. DPCO में retailer margin लिखा है, सोलह percent, scheduled formulations पर. लेकिन wholesaler margin DPCO में कहीं नहीं है. पूरे order में एक भी जगह नहीं. जो आठ percent आप सुनते आए हैं, वो trade practice है. Law नहीं.",
         "card": {
           "type": "compare",
@@ -138,13 +180,16 @@
             }
           ]
         },
-        "subtitle": "And one thing every chemist should know. DPCO sets a retailer margin: sixteen percent, on scheduled formulations. But a wholesaler margin appears nowhere in DPCO. Not once in the whole order. The eight percent you have always heard is trade practice, not law."
+        "subtitle": [
+          "And one thing every chemist should know.",
+          "DPCO sets a retailer margin: sixteen percent, on scheduled formulations.",
+          "But a wholesaler margin appears nowhere in DPCO.",
+          "Not once in the whole order.",
+          "The eight percent you have always heard is trade practice,",
+          "not law."
+        ]
       },
       {
-        "keywords": [
-          "hospital corridor",
-          "pharmacy"
-        ],
         "text": "और अभी, सत्रह अक्टूबर दो हज़ार छब्बीस को, NPPA ने एक order निकाला. एस ओ पाँच हज़ार छह सौ नब्बे ई. एक सौ सैंतीस non-scheduled anti-cancer drugs पर trade margin तीस percent cap कर दिया गया. नौ नवंबर से लागू. दो हज़ार उन्नीस में यही चीज़ बयालीस दवाओं पर pilot के तौर पर हुई थी. अब एक सौ सैंतीस पर. एक चीज़ ध्यान से समझिए, ये तीस percent MRP पर है, PTR पर नहीं. Order के अपने example में, PTS सत्तर, तो maximum MRP सौ.",
         "card": {
           "type": "headlines",
@@ -171,13 +216,18 @@
             }
           ]
         },
-        "subtitle": "And just now, on the seventeenth of October 2026, NPPA issued an order: S.O. 5690(E). Trade margin on 137 non-scheduled anti-cancer drugs capped at thirty percent, effective the ninth of November. In 2019 the same thing was piloted on forty-two drugs. Now it is 137. Understand this carefully: the thirty percent is on MRP, not on price to retailer. In the order's own example, price to stockist seventy gives a maximum MRP of one hundred."
+        "subtitle": [
+          "And just now, on the seventeenth of October 2026, NPPA issued an order:",
+          "S.O. 5690(E).",
+          "Trade margin on 137 non-scheduled anti-cancer drugs capped at thirty percent,",
+          "effective the ninth of November.",
+          "In 2019 the same thing was piloted on forty-two drugs.",
+          "Now it is 137.",
+          "Understand this carefully: the thirty percent is on MRP, not on price to retailer.",
+          "In the order's own example, price to stockist seventy gives a maximum MRP of one hundred."
+        ]
       },
       {
-        "keywords": [
-          "pharmacy counter",
-          "medicine"
-        ],
         "text": "Jan Aushadhi का formula अलग है. Top three branded medicines के average price का maximum पचास percent. और आख़िरी बात, जो सबसे ज़रूरी है. क़ीमत का फ़र्क़ quality का certificate नहीं है, न सस्ती दवा के ख़िलाफ़, न महँगी दवा के पक्ष में. इस video की वजह से अपनी दवा बंद मत कीजिए, और अपने आप बदलिए मत. ये regulation समझने के लिए है, prescription बदलने के लिए नहीं.",
         "card": {
           "type": "number",
@@ -185,7 +235,14 @@
           "caption": "JAN AUSHADHI VS BRANDED",
           "source": "Dept of Pharmaceuticals, Annual Report 2025-26"
         },
-        "subtitle": "Jan Aushadhi uses a different formula: a maximum of fifty percent of the average price of the top three branded medicines. And finally, the most important thing. A difference in price is not a certificate of quality, neither against the cheaper medicine nor in favour of the expensive one. Do not stop your medicine because of this video, and do not switch it on your own. This is here to explain regulation, not to change a prescription."
+        "subtitle": [
+          "Jan Aushadhi uses a different formula:",
+          "a maximum of fifty percent of the average price of the top three branded medicines.",
+          "And finally, the most important thing.",
+          "A difference in price is not a certificate of quality, neither against the cheaper medicine nor in favour of the expensive one.",
+          "Do not stop your medicine because of this video, and do not switch it on your own.",
+          "This is here to explain regulation, not to change a prescription."
+        ]
       }
     ]
   }

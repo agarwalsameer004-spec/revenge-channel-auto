@@ -1,13 +1,15 @@
 """
 Fully automated long-form video pipeline.
 
-Flow: pick next script -> AI narration (with word timings) -> story-synced stock
-footage -> Ken Burns motion -> burned-in captions -> thumbnail -> YouTube upload.
+Flow: pick next script -> local Piper narration, one sentence at a time ->
+data cards and art-free scenes -> sentence-synced English subtitles ->
+thumbnail -> YouTube upload. No stock footage; nothing is fetched but the voice.
 
 Runs unattended via GitHub Actions (.github/workflows/publish.yml).
 
-Queue format (scripts_queue.json) is BEAT-BASED so footage can follow the story
-instead of cycling keywords blindly:
+Queue format (scripts_queue.json) is BEAT-BASED. Every beat carries either a
+"card" (data graphic) or a "scene" (art-free motion: statement, compare_two),
+and a "subtitle": a list with one English line per Hindi sentence.
 
   {
     "id": 1,
@@ -15,7 +17,8 @@ instead of cycling keywords blindly:
     "description": "...",
     "used": false,
     "beats": [
-      {"text": "narration for this beat", "keywords": ["office night", "city"]},
+      {"text": "Hindi narration.", "subtitle": ["English line."],
+       "scene": {"type": "statement", "lines": ["BIG TYPE"]}},
       ...
     ]
   }
@@ -70,14 +73,11 @@ GOOGLE_VOICE_NAME = os.environ.get("GOOGLE_VOICE_NAME", "").strip()
 
 ELEVENLABS_API_KEY = os.environ.get("ELEVENLABS_API_KEY", "").strip()
 ELEVENLABS_VOICE_ID = os.environ.get("ELEVENLABS_VOICE_ID")  # optional override
-PEXELS_API_KEY = os.environ["PEXELS_API_KEY"].strip()
 
 QUEUE_FILE = "scripts_queue.json"
 OUTPUT_DIR = "output"
 
 WIDTH, HEIGHT, FPS = 1920, 1080, 25
-SECONDS_PER_CLIP = 3.2   # measured median shot in this niche is 1.4-3.2s
-MAX_SHOT_SECONDS = 4.0   # hard ceiling: nothing sits unchanged longer
 CAPTIONS = os.environ.get("CAPTIONS", "1") != "0"
 MUSIC = os.environ.get("MUSIC", "1") != "0"
 MUSIC_GAIN_DB = -26             # bed sits well under the narration
@@ -105,12 +105,54 @@ def mark_used(item, queue):
 
 
 def script_beats(item):
-    """Return [(text, keywords)] regardless of old flat or new beat format."""
+    """Return [(text, beat_dict)] for every beat that has narration."""
     if item.get("beats"):
-        return [(b["text"].strip(), b.get("keywords") or ["documents", "office"])
-                for b in item["beats"] if b.get("text", "").strip()]
-    # backwards compatible with the old flat-script format
-    return [(item["script"].strip(), item.get("keywords") or ["documents", "office"])]
+        return [(b["text"].strip(), b) for b in item["beats"]
+                if b.get("text", "").strip()]
+    raise SystemExit("Script has no beats. The flat 'script' format needed "
+                     "stock footage, which is gone; write it as beats.")
+
+
+_SENT_SPLIT = re.compile(r"(?<=[.?!।])\s+")
+_INITIAL = re.compile(r"(?:^|[\s.])[A-Za-z]\.$")
+
+
+def split_sentences(text):
+    """Split on . ? ! and the Devanagari danda (U+0964).
+
+    An initial like the "S." of "S.O. 5690(E)" is not a sentence end. Used on
+    the Hindi to decide what Piper synthesises separately, and on a plain
+    string subtitle to try to pair it with the Hindi.
+    """
+    out, cur = [], ""
+    for tok in _SENT_SPLIT.split(re.sub(r"\s+", " ", text.strip())):
+        cur = (cur + " " + tok).strip()
+        if _INITIAL.search(cur):
+            continue
+        out.append(cur)
+        cur = ""
+    if cur:
+        out.append(cur)
+    return [s for s in out if re.search(r"\w", s)]
+
+
+def subtitle_lines(beat, n_sentences):
+    """English subtitle for each Hindi sentence, or None to spread evenly.
+
+    The reliable form is a LIST, one entry per Hindi sentence, in order. An
+    empty string means "no subtitle while this sentence plays". A plain string
+    is still accepted and split into sentences, but translations merge and
+    drop sentences, so its count rarely matches; when it does not, the beat
+    falls back to an even spread and says so.
+    """
+    sub = beat.get("subtitle") if isinstance(beat, dict) else None
+    if not sub:
+        return None
+    if isinstance(sub, list):
+        parts = [str(s).strip() for s in sub]
+    else:
+        parts = split_sentences(sub)
+    return parts if len(parts) == n_sentences else None
 
 
 # --------------------------------------------------------------------------- #
@@ -165,26 +207,29 @@ def synthesise_beats(beats, out_dir):
 
     Required, not merely tidy: a 15-25 minute script runs 11-20k characters and
     ElevenLabs caps a single request at 10,000. Synthesising per beat also
-    yields the REAL duration of each beat, so footage syncs to the story
-    exactly instead of being apportioned by word count.
+    yields the REAL duration of each beat, so visuals cut exactly where the
+    narration moves on instead of being apportioned by word count.
     """
     import narration
 
     parts = []
-    for i, (text, keywords) in enumerate(beats):
-        path = os.path.join(out_dir, f"beat_{i:03d}.mp3")
+    for i, (text, beat) in enumerate(beats):
+        ext = "wav" if TTS_PROVIDER == "piper" else "mp3"
+        path = os.path.join(out_dir, f"beat_{i:03d}.{ext}")
+        sent_spans = None
         if TTS_PROVIDER == "piper":
-            # narration.py splices per-sentence segments to fake prosody out of
-            # edge-tts, at 24 kHz, using SSML rate/pitch tags. Piper has no
-            # SSML, runs at 22.05 kHz and has usable prosody of its own, so the
-            # beat is synthesised whole instead of spliced.
+            # Piper has no SSML and usable prosody of its own, so narration.py's
+            # edge-tts splicing is skipped. Each sentence is synthesised on its
+            # own so its real span inside the beat is known (see
+            # piper_tts_sentences); that span is what the subtitles are hung on.
             clean = narration.strip_pauses(text)
-            align = generate_voice(clean, path)
+            sent_spans = piper_tts_sentences(split_sentences(clean), path)
+            align = None
         else:
             align, clean, _ = narration.synthesise(
                 text, path, generate_voice, work_dir=out_dir)
         # The real file length, not the splice arithmetic: the mp3 encoder pads
-        # the tail, and footage slots are cut against the file that actually
+        # the tail, and visual slots are cut against the file that actually
         # plays. Word timings come from the splice; a beat's SLOT comes from
         # the file. They differ by tens of milliseconds, never more.
         dur = media_duration(path)
@@ -203,10 +248,36 @@ def synthesise_beats(beats, out_dir):
                 f"returned little or no audio. Refusing to build a video with "
                 f"a silent beat in it.")
 
-        parts.append({"path": path, "text": clean, "keywords": keywords,
-                      "align": align, "dur": dur})
+        parts.append({"path": path, "text": clean, "beat": beat,
+                      "align": align, "dur": dur, "sentences": sent_spans})
         print(f"  beat {i+1:2d}/{len(beats)}: {dur:5.1f}s  ({len(clean)} chars)")
     return parts
+
+
+def concat_wav(paths, out_path, gap=0.0):
+    """Join WAV beats sample-exactly, with `gap` seconds of silence between.
+
+    Beat k then starts at exactly sum(len(beats before k)) + k*gap, which is
+    what the subtitle and visual timings assume.
+    """
+    import wave
+    params, chunks = None, []
+    for p in paths:
+        with wave.open(p, "rb") as rf:
+            pr = (rf.getnchannels(), rf.getsampwidth(), rf.getframerate())
+            if params and pr != params:
+                raise SystemExit(f"{p} is {pr}, others are {params}; cannot splice.")
+            params = pr
+            chunks.append(rf.readframes(rf.getnframes()))
+    ch, w, r = params
+    sil = b"\x00" * (int(gap * r) * ch * w)
+    with wave.open(out_path, "wb") as wf:
+        wf.setnchannels(ch); wf.setsampwidth(w); wf.setframerate(r)
+        for k, c in enumerate(chunks):
+            if k:
+                wf.writeframes(sil)
+            wf.writeframes(c)
+    return int(gap * r) / r          # the gap as actually written, in seconds
 
 
 def concat_audio(paths, out_path, gap=0.0):
@@ -525,6 +596,97 @@ def ensure_piper_voice():
     return model
 
 
+_PIPER_VOICE_OBJ = None
+
+
+def _piper_voice():
+    """Load the model once per run. Loading per sentence would cost ~1s each."""
+    global _PIPER_VOICE_OBJ
+    if _PIPER_VOICE_OBJ is None:
+        try:
+            from piper_tts import PiperVoice
+        except ImportError:                    # piper-tts < 1.9 exposes `piper`
+            from piper import PiperVoice
+        _PIPER_VOICE_OBJ = PiperVoice.load(ensure_piper_voice())
+    return _PIPER_VOICE_OBJ
+
+
+def piper_tts_sentences(sentences, out_path, gap=None):
+    """Synthesise each sentence on its own and splice them with a fixed gap.
+
+    The point is the return value: the MEASURED start and end of every
+    sentence inside the beat, counted in samples, not estimated. English
+    subtitles are a translation, so no word of them lines up with any word of
+    the Hindi -- but sentence k of the English does line up with sentence k of
+    the Hindi, and this is the only timing that can be measured for that.
+
+    Piper already synthesises sentence by sentence internally, so splitting
+    here does not change the prosody; it only exposes the boundaries.
+    """
+    import io
+    import wave
+    try:
+        from piper_tts import SynthesisConfig
+    except ImportError:
+        from piper import SynthesisConfig
+
+    global _TTS_CHARS_USED
+    _TTS_CHARS_USED += sum(len(s) for s in sentences)
+    if _TTS_CHARS_USED > TTS_CHAR_BUDGET:
+        raise SystemExit(f"Aborting: {_TTS_CHARS_USED} characters requested, "
+                         f"over the {TTS_CHAR_BUDGET} budget. Something is looping.")
+
+    gap = PIPER_SENTENCE_SILENCE if gap is None else gap
+    voice = _piper_voice()
+    cfg = SynthesisConfig(length_scale=PIPER_LENGTH_SCALE)
+    pcm, spans, rate, width, chans = bytearray(), [], None, None, None
+    for k, sent in enumerate(sentences):
+        buf = io.BytesIO()
+        with wave.open(buf, "wb") as wf:
+            voice.synthesize_wav(sent, wf, syn_config=cfg)
+        buf.seek(0)
+        with wave.open(buf, "rb") as rf:
+            rate, width, chans = rf.getframerate(), rf.getsampwidth(), rf.getnchannels()
+            frames = rf.readframes(rf.getnframes())
+        if k:
+            pcm.extend(b"\x00" * (int(gap * rate) * width * chans))
+        base = len(pcm) // (width * chans)
+        pcm.extend(frames)
+        # Piper pads every sentence with ~0.25s of silence each side. The span
+        # a subtitle hangs on is the SPEECH inside it, not the padding:
+        # measured on run-49 test audio, timing from the padding put every
+        # subtitle 0.3s ahead of its voice.
+        a, b = _speech_bounds(frames, width, chans, rate=rate)
+        if (b - a) / rate < 0.15:
+            raise SystemExit(f"Sentence {k+1} came back with {(b-a)/rate:.2f}s "
+                             f"of speech: {sent!r}")
+        spans.append(((base + a) / rate, (base + b) / rate))
+
+    # WAV, not mp3: an mp3 carries encoder padding, and splicing mp3 beats
+    # with -c copy added ~0.04s of unaccounted delay per beat (0.3s by beat 9
+    # in the run-49 test). Beats stay WAV until the final AAC encode.
+    with wave.open(out_path, "wb") as wf:
+        wf.setnchannels(chans); wf.setsampwidth(width); wf.setframerate(rate)
+        wf.writeframes(bytes(pcm))
+    return spans
+
+
+def _speech_bounds(frames, width, chans, thresh=0.02, hop=0.01, rate=22050):
+    """First and last sample index where the signal is above ~-34 dBFS."""
+    import array
+    if width != 2:
+        return 0, len(frames) // (width * chans)
+    s = array.array("h", frames)
+    if chans > 1:
+        s = s[::chans]
+    lim = int(32767 * thresh)
+    step = max(1, int(hop * rate))
+    idx = [i for i in range(0, len(s), step) if max(map(abs, s[i:i + step]), default=0) > lim]
+    if not idx:
+        return 0, len(s)
+    return idx[0], min(len(s), idx[-1] + step)
+
+
 def piper_tts(text, out_path):
     """Local neural narration. Returns None: piper reports no word timings,
     so beats that need captions must carry an English "subtitle" instead."""
@@ -685,99 +847,6 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 
 # --------------------------------------------------------------------------- #
-# footage
-# --------------------------------------------------------------------------- #
-
-_SEARCH_CACHE = {}
-
-
-def search_clips(keyword):
-    """Search Pexels once per keyword and cache. A 17-minute video needs ~170
-    visual changes; searching per slot would blow through Pexels' 200-requests
-    -per-hour limit, so results are reused across slots instead."""
-    if keyword in _SEARCH_CACHE:
-        return _SEARCH_CACHE[keyword]
-    try:
-        r = requests.get(
-            "https://api.pexels.com/videos/search",
-            params={"query": keyword, "per_page": 15, "orientation": "landscape"},
-            headers={"Authorization": PEXELS_API_KEY}, timeout=30,
-        )
-        r.raise_for_status()
-        videos = r.json().get("videos", [])
-    except Exception as e:
-        print(f"  search '{keyword}' failed: {e.__class__.__name__}")
-        videos = []
-    _SEARCH_CACHE[keyword] = videos
-    return videos
-
-
-def download_clip(video, out_path):
-    """Prefer the largest file at or below 1080p — decoding 4K source is what
-    makes the encode crawl on a 2-core runner."""
-    files = [v for v in video.get("video_files", []) if v.get("width")]
-    if not files:
-        return None
-    hd = [v for v in files if v["width"] <= 1920]
-    best = max(hd, key=lambda v: v["width"]) if hd else min(files, key=lambda v: v["width"])
-    with requests.get(best["link"], stream=True, timeout=180) as resp:
-        resp.raise_for_status()
-        with open(out_path, "wb") as f:
-            for chunk in resp.iter_content(chunk_size=1 << 16):
-                f.write(chunk)
-    return best["width"]
-
-
-def fetch_story_synced_clips(beats, beat_spans, out_dir, max_unique=60):
-    """Plan the visual timeline: each beat gets clips drawn from its OWN
-    keywords, so footage follows what is being said. Downloads are capped and
-    reused across the runtime — seeing a shot twice 10 minutes apart is normal
-    and costs far less bandwidth than 170 separate files."""
-    plan, downloaded, idx = [], {}, 0
-
-    for (text, keywords), (start, end) in zip(beats, beat_spans):
-        span = max(end - start, 0.1)
-        n = max(1, math.ceil(span / SECONDS_PER_CLIP))
-        slot = span / n
-        for k in range(n):
-            kw = keywords[k % len(keywords)]
-            videos = search_clips(kw)
-            chosen = None
-
-            if videos and len(downloaded) < max_unique:
-                video = videos[(k // len(keywords)) % len(videos)]
-                vid = str(video.get("id"))
-                if vid in downloaded:
-                    chosen = downloaded[vid]
-                else:
-                    path = os.path.join(out_dir, f"clip_{idx:04d}.mp4")
-                    try:
-                        if download_clip(video, path) and os.path.getsize(path) > 1000:
-                            downloaded[vid] = path
-                            chosen = path
-                            idx += 1
-                    except Exception as e:
-                        print(f"  download '{kw}' failed: {e.__class__.__name__}")
-
-            if chosen is None:
-                # reuse something already on disk, preferring this beat's own
-                # earlier footage over a random shot from elsewhere
-                pool = [downloaded[str(v.get("id"))] for v in videos
-                        if str(v.get("id")) in downloaded] or list(downloaded.values())
-                if not pool:
-                    continue
-                chosen = pool[k % len(pool)]
-
-            plan.append({"kind": "footage", "src": chosen, "slot": slot})
-
-    if not plan:
-        raise SystemExit("No stock clips fetched — check PEXELS_API_KEY / keywords.")
-    print(f"  {len(plan)} slots from {len(downloaded)} unique clips "
-          f"({len(_SEARCH_CACHE)} searches)")
-    return plan
-
-
-# --------------------------------------------------------------------------- #
 # assembly
 # --------------------------------------------------------------------------- #
 
@@ -810,8 +879,11 @@ def build_card_frames(spec, span):
         if total:
             total = dict(total, colour=getattr(v, total.get("colour", "RED")))
         return v.metric_rows_frames(spec.get("title", ""), rows, total)
-    print(f"  unknown card type {kind!r}, falling back to footage")
-    return []
+    raise SystemExit(f"Unknown card type {kind!r}. Have: headlines, number, "
+                     f"compare, rows.")
+
+
+CARD_SCALE = 0.84
 
 
 def render_card_segment(frames, span, out_path):
@@ -821,7 +893,7 @@ def render_card_segment(frames, span, out_path):
 
     seq = out_path + ".seq"
     shutil.rmtree(seq, ignore_errors=True)
-    want = max(int(span * FPS), 2)
+    want = max(int(round(span * FPS)), 2)
 
     # Stretch or squeeze the holds so the cards fill the beat exactly.
     natural = sum(min(h, int(rc.MAX_STILL * FPS)) for _, h in frames) or 1
@@ -842,7 +914,14 @@ def render_card_segment(frames, span, out_path):
         "ffmpeg", "-y", "-loglevel", "error",
         "-framerate", str(FPS), "-i", os.path.join(seq, "f_%06d.png"),
         "-t", f"{span:.3f}", "-an",
-        "-vf", f"fps={FPS},setsar=1",
+        # Cards are drawn for the full frame and put labels near the bottom.
+        # Now that subtitles burn over cards too, the card is set at
+        # CARD_SCALE, top-anchored, so the bottom band belongs to the
+        # subtitle. Padding is the canvas edge colour, which the card's own
+        # vignette already fades to.
+        "-vf", (f"scale={int(WIDTH * CARD_SCALE) // 2 * 2}:-2,"
+                f"pad={WIDTH}:{HEIGHT}:(ow-iw)/2:10:color=0x0B1116,"
+                f"fps={FPS},setsar=1"),
         "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20",
         "-pix_fmt", "yuv420p", out_path,
     ], check=True, timeout=1200)
@@ -850,108 +929,111 @@ def render_card_segment(frames, span, out_path):
     return out_path
 
 
-def build_visual_plan(beats, spans, item, out_dir):
-    """Beats carrying a card spec render as graphics; the rest get footage.
+SCENE_ASSETS = os.path.join(OUTPUT_DIR, "scene_assets")
 
-    Returns (plan, card_spans) -- card_spans are the stretches where captions
-    must be suppressed, because the card already carries the words.
+
+def build_scene_library():
+    """Asset library for the scene engine.
+
+    The placeholder set is built so every asset name resolves, then one
+    publishable asset is added: bg_canvas, the card system's own background,
+    so scene beats and card beats share one face. Only ART_FREE scenes are
+    allowed to run, so no placeholder art can reach a published frame.
     """
-    beat_specs = [(b.get("card") if isinstance(b, dict) else None)
-                  for b in (item.get("beats") or [])]
-    beat_specs += [None] * (len(beats) - len(beat_specs))
+    import placeholders
+    import visuals
+    placeholders.build(SCENE_ASSETS)
+    visuals.canvas().convert("RGBA").save(
+        os.path.join(SCENE_ASSETS, "bg_canvas.png"))
+    man_path = os.path.join(SCENE_ASSETS, "manifest.json")
+    with open(man_path) as fh:
+        man = json.load(fh)
+    man["bg_canvas"] = {"file": "bg_canvas.png", "pivot": [WIDTH // 2, HEIGHT // 2],
+                        "size": [WIDTH, HEIGHT]}
+    with open(man_path, "w") as fh:
+        json.dump(man, fh, indent=2, sort_keys=True)
+    return SCENE_ASSETS
 
-    card_plan, card_spans = {}, []
-    for i, (spec, (start, end)) in enumerate(zip(beat_specs, spans)):
-        if not spec:
-            continue
-        frames = build_card_frames(spec, end - start)
-        if not frames:
-            continue
-        seg = os.path.join(out_dir, f"card_{i:03d}.mp4")
-        render_card_segment(frames, end - start, seg)
-        card_plan[i] = {"kind": "card", "src": seg, "slot": end - start}
-        card_spans.append((start, end))
-        print(f"  beat {i+1}: {spec['type']} card ({end-start:.1f}s)")
 
-    # Footage only for the beats with no card, so Pexels is never called for a
-    # beat that is going to be graphics anyway.
-    plain = [(i, b) for i, b in enumerate(beats) if i not in card_plan]
+def render_scene_segment(spec, slot, out_path, assets):
+    """Render one art-free scene to exactly `slot` seconds at the pipeline FPS."""
+    import scene as engine
+    import scenes
+    params = {k: v for k, v in spec.items() if k != "type"}
+    if spec["type"] not in scenes.ART_FREE:
+        raise SystemExit(f"Scene {spec['type']!r} uses placeholder artwork and "
+                         f"cannot be published. Art-free scenes: "
+                         f"{', '.join(sorted(scenes.ART_FREE))}.")
+    if spec["type"] == "compare_two":
+        params.setdefault("bg", "bg_canvas")
+    frames = max(int(round(slot * FPS)), 2)
+    sc = scenes.CATALOGUE[spec["type"]]([], frames / FPS, **params)
+    sc["fps"] = FPS
+    engine.render_parallel(sc, assets, out_path, frames=frames, log=None)
+    return out_path
+
+
+def validate_item(item):
+    """Fail before any narration is spent: every beat needs a visual."""
+    for i, b in enumerate(item.get("beats") or []):
+        if not (b.get("card") or b.get("scene")):
+            raise SystemExit(f"Beat {i+1} has no card and no scene. Stock "
+                             f"footage is gone; give it one or the other.")
+        sc = b.get("scene")
+        if sc:
+            import scenes
+            if sc.get("type") not in scenes.ART_FREE:
+                raise SystemExit(f"Beat {i+1}: scene {sc.get('type')!r} is not "
+                                 f"art-free. Use one of "
+                                 f"{', '.join(sorted(scenes.ART_FREE))}.")
+
+
+def beat_slots(spans, duration):
+    """Screen time for each beat: from its start to the NEXT beat's start.
+
+    Slots used to be the beat's audio length alone, which left out the
+    0.35s breath between beats. Over 9 beats the pictures ran 2.8s short of
+    the audio, every visual led its narration by a growing margin, and
+    -shortest cut the last 2.8s of the final sentence off the video.
+    """
+    # Cut on whole frames, placed cumulatively: truncating each slot to whole
+    # frames on its own lost up to a frame per beat, and those losses add up
+    # (0.16s short over 9 beats in the run-49 test).
+    edges = [round(s * FPS) for s, _ in spans] + [round(duration * FPS)]
+    return [(edges[i + 1] - edges[i]) / FPS for i in range(len(spans))]
+
+
+def build_visual_plan(beats, spans, item, out_dir, duration):
+    """Every beat is a data card or an art-free scene. Nothing is fetched."""
+    slots = beat_slots(spans, duration)
+    assets = None
     plan = []
-    if plain:
-        sub_plan = fetch_story_synced_clips([b for _, b in plain],
-                                            [spans[i] for i, _ in plain], out_dir)
-    else:
-        sub_plan = []
-
-    # Rebuild in timeline order: cards drop into their own beat slots.
-    it = iter(sub_plan)
-    for i in range(len(beats)):
-        if i in card_plan:
-            plan.append(card_plan[i])
+    for i, ((_, beat), slot) in enumerate(zip(beats, slots)):
+        seg = os.path.join(out_dir, f"beat_vis_{i:03d}.mp4")
+        if beat.get("card"):
+            frames = build_card_frames(beat["card"], slot)
+            render_card_segment(frames, slot, seg)
+            what = f"{beat['card']['type']} card"
         else:
-            start, end = spans[i]
-            span = max(end - start, 0.1)
-            n = max(1, math.ceil(span / SECONDS_PER_CLIP))
-            for _ in range(n):
-                nxt = next(it, None)
-                if nxt:
-                    plan.append(nxt)
-    if not plan:
-        raise SystemExit("Visual plan is empty.")
-    print(f"  visual plan: {len(plan)} segments, {len(card_plan)} card beats")
-    return plan, card_spans
+            assets = assets or build_scene_library()
+            render_scene_segment(beat["scene"], slot, seg, assets)
+            what = f"{beat['scene']['type']} scene"
+        plan.append({"kind": "segment", "src": seg, "slot": slot})
+        print(f"  beat {i+1}: {what} ({slot:.2f}s)")
+    return plan
 
 
 def assemble_video(plan, audio_path, subtitle_path, out_path, duration):
-    """Each clip is trimmed to its slot, given a slow push-in, then concatenated.
+    """Concatenate the pre-rendered beat segments, burn subtitles, mix audio.
 
-    Deliberately avoids concat-demuxer `duration` directives: when a directive
-    exceeds a clip's real length ffmpeg pads by duplicating frames and can spin
-    for tens of minutes. Every segment here is explicitly bounded.
+    Every segment is already exactly its slot long (cards and scenes are both
+    rendered to a stated frame count), so no concat `duration` directives.
     """
-    seg_dir = os.path.join(OUTPUT_DIR, "seg")
-    os.makedirs(seg_dir, exist_ok=True)
     segments = []
 
-    for i, entry in enumerate(plan):
-        if isinstance(entry, dict):
-            kind, clip, slot = entry["kind"], entry["src"], entry["slot"]
-        else:                                   # legacy (clip, slot) tuple
-            kind, (clip, slot) = "footage", entry
-
-        # Card segments are already rendered at the right size and already move
-        # (they build element by element). Ken Burns on top would fight that.
-        if kind == "card":
-            segments.append(clip)
-            continue
-
-        seg = os.path.join(seg_dir, f"seg_{i:04d}.mp4")
-        frames = max(int(slot * FPS), 2)
-        # Ken Burns needs only enough headroom for the max zoom (1.08). Scaling
-        # to 4K first and zooming down works but costs ~3x the pixel throughput
-        # for no visible gain — this is the difference between a 20-minute and a
-        # 60-minute run on a 2-core CI box.
-        pad_w, pad_h = int(WIDTH * 1.15) // 2 * 2, int(HEIGHT * 1.15) // 2 * 2
-        zoom = f"min(1.08,1+0.08*on/{frames})"
-        vf = (
-            f"scale={pad_w}:{pad_h}:force_original_aspect_ratio=increase,"
-            f"crop={pad_w}:{pad_h},"
-            f"zoompan=z='{zoom}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-            f":s={WIDTH}x{HEIGHT}:fps={FPS},"
-            f"setsar=1"
-        )
-        # Intermediate segments are re-encoded by the final pass anyway, so use
-        # the fastest preset and a near-lossless CRF rather than paying twice.
-        subprocess.run([
-            "ffmpeg", "-y", "-loglevel", "error",
-            "-stream_loop", "-1", "-i", clip,   # loop if the clip is shorter than its slot
-            "-t", f"{slot:.3f}", "-an",
-            "-vf", vf,
-            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20",
-            "-pix_fmt", "yuv420p", "-r", str(FPS),
-            seg,
-        ], check=True, timeout=900)
-        segments.append(seg)
+    for entry in plan:
+        # Cards and scenes arrive rendered at full size and already moving.
+        segments.append(entry["src"])
 
     list_file = os.path.join(OUTPUT_DIR, "concat_list.txt")
     with open(list_file, "w") as f:
@@ -1112,28 +1194,34 @@ def upload_to_youtube(video_path, thumb_path, title, description):
 def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     item, queue = load_next_script()
-    audio_path = os.path.join(OUTPUT_DIR, "voice.mp3")
+    audio_path = os.path.join(OUTPUT_DIR,
+                              "voice.wav" if TTS_PROVIDER == "piper" else "voice.mp3")
     video_path = os.path.join(OUTPUT_DIR, "final.mp4")
     thumb_path = os.path.join(OUTPUT_DIR, "thumb.jpg")
     subs_path = os.path.join(OUTPUT_DIR, "captions.ass")
 
+    validate_item(item)
     beats = script_beats(item)
     full_text = " ".join(t for t, _ in beats)
     print(f"Producing: {item['title']}  ({len(beats)} beats, {len(full_text.split())} words)")
 
     parts = synthesise_beats(beats, OUTPUT_DIR)
-    concat_audio([p["path"] for p in parts], audio_path, gap=BEAT_GAP_SECONDS)
+    gap = BEAT_GAP_SECONDS
+    if TTS_PROVIDER == "piper":
+        gap = concat_wav([p["path"] for p in parts], audio_path, gap=gap)
+    else:
+        concat_audio([p["path"] for p in parts], audio_path, gap=gap)
     duration = media_duration(audio_path)
     print(f"  narration duration: {duration/60:.1f} min")
 
     # Beat spans come from MEASURED audio, not a word-count guess, so the
-    # footage cuts land exactly where the narration moves on.
+    # visual cuts land exactly where the narration moves on.
     spans, t0 = [], 0.0
     for p in parts:
         spans.append((t0, t0 + p["dur"]))
-        t0 += p["dur"] + BEAT_GAP_SECONDS
+        t0 += p["dur"] + gap
 
-    plan, card_spans = build_visual_plan(beats, spans, item, OUTPUT_DIR)
+    plan = build_visual_plan(beats, spans, item, OUTPUT_DIR, duration)
 
     if CAPTIONS:
         import captions as cap
@@ -1143,22 +1231,43 @@ def main():
         # glyphs AT ALL -- Hindi narration burned as captions renders as a row of
         # empty boxes, verified by rendering it. Second, English subtitles over
         # Hindi audio are readable to more of this audience than either alone.
-        overrides = [(b.get("subtitle") or "") if isinstance(b, dict) else ""
-                     for b in (item.get("beats") or [])]
-        overrides += [""] * (len(parts) - len(overrides))
-
-        def even_spread(text, dur):
-            """Spread text evenly across a beat. Used when no word-level timing
-            exists -- always true for a translation, which has no alignment to
-            the audio it sits over."""
+        def even_spread(text, dur, offset=0.0):
+            """Spread text evenly across a span. A translation has no word
+            alignment to the audio, so within one sentence this is the best
+            available; across sentences it is what made subtitles drift."""
             toks = text.split()
             step = dur / max(len(toks), 1)
-            return [(w, i * step, (i + 1) * step) for i, w in enumerate(toks)]
+            return [(w, offset + i * step, offset + (i + 1) * step)
+                    for i, w in enumerate(toks)]
 
         cards, unrenderable = [], set()
+        n_sync = n_quiet = 0
         for i, (p, (start, _)) in enumerate(zip(parts, spans)):
-            sub = overrides[i] if i < len(overrides) else ""
-            if sub:
+            beat = p["beat"]
+            raw_sub = beat.get("subtitle") if isinstance(beat, dict) else None
+            if beat.get("card") and not raw_sub:
+                # No translation to show: burning the narration itself over a
+                # card that already carries its words says the same thing
+                # twice. Suppression now applies ONLY to these beats.
+                n_quiet += 1
+                continue
+            sents = p.get("sentences")
+            lines = subtitle_lines(beat, len(sents)) if sents else None
+            if lines is not None:
+                # Sentence-synced: English line k is held for exactly the
+                # measured span of Hindi sentence k.
+                words = []
+                for line, (a, b) in zip(lines, sents):
+                    if line:
+                        words += even_spread(line, b - a, a)
+                n_sync += 1
+            elif raw_sub:
+                if sents:
+                    print(f"  !! SUBTITLE WARNING: beat {i+1} subtitle does not "
+                          f"split into {len(sents)} sentences to match the "
+                          f"Hindi; spread evenly, so it WILL drift. Write it as a "
+                          f"list, one line per Hindi sentence.")
+                sub = " ".join(raw_sub) if isinstance(raw_sub, list) else raw_sub
                 words = even_spread(sub, p["dur"])
             else:
                 words = cap.words_from_alignment(p["text"], p["align"])
@@ -1175,21 +1284,23 @@ def main():
             print("     Add a per-beat \"subtitle\" in English, or install a "
                   "font with those glyphs and change captions.py.")
 
-        # A card already carries its own words in large type. Burning the
-        # narration over it says the same thing twice and fights the graphic.
-        def over_card(card):
-            mid = (card[0][1] + card[-1][2]) / 2
-            return any(a <= mid <= b for a, b in card_spans)
-
-        kept = [c for c in cards if not over_card(c)]
-        cap.write_ass(kept, subs_path)
-        print(f"  captions: {len(kept)} cards "
-              f"({len(cards) - len(kept)} suppressed over graphics)")
+        # Subtitles are no longer suppressed over data cards when the beat has
+        # a "subtitle". That rule was written when narration and cards were
+        # both English, so a caption over a card repeated it. The subtitle is
+        # now the translation of a Hindi voice; hiding it hid the only English
+        # for 110 of 138 caption cards in run 48.
+        cap.write_ass(cards, subs_path)
+        print(f"  captions: {len(cards)} cards; {n_sync}/{len(parts)} beats "
+              f"sentence-synced; {n_quiet} card beats left uncaptioned "
+              f"(no subtitle)")
 
     assemble_video(plan, audio_path, subs_path, video_path, duration)
     print(f"  video assembled: {os.path.getsize(video_path)/1e6:.1f} MB")
 
     make_thumbnail(item["title"], thumb_path, item.get("thumb"))
+    if os.environ.get("NO_UPLOAD") == "1":
+        print("  NO_UPLOAD=1: built, not uploaded")
+        return
     video_id = upload_to_youtube(video_path, thumb_path,
                                  item["title"], item.get("description", ""))
     if YT_PRIVACY == "public":

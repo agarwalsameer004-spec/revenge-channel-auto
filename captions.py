@@ -82,7 +82,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,DejaVu Sans,92,{C_WHITE},&H00101010,{C_SHADOW},-1,0,1,7,4,2,160,160,165,1
+Style: Cap,DejaVu Sans,92,{C_WHITE},&H00101010,{C_SHADOW},-1,0,1,7,4,2,160,160,70,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -93,12 +93,16 @@ def write_ass(cards, path):
     """cards: [[(word, start, end), ...], ...]"""
     with open(path, "w", encoding="utf-8") as f:
         f.write(ASS_HEADER)
-        for card in cards:
-            if not card:
-                continue
+        cards = [c for c in cards if c]
+        for k, card in enumerate(cards):
             start = card[0][1]
             end = max(card[-1][2], start + MIN_CARD)
             end = min(end, start + MAX_CARD)
+            # Never run into the next card: two live events stack as two lines,
+            # which reads as a flicker. MIN_CARD stretching did this twice in
+            # the run-49 test.
+            if k + 1 < len(cards):
+                end = min(end, max(start + 0.05, cards[k + 1][0][1] - 0.02))
             # A short pop on entry reads as "landing on the word" rather than
             # a subtitle fading in.
             fx = "{\\fad(60,60)}"

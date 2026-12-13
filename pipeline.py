@@ -28,6 +28,7 @@ import math
 import os
 import random
 import re
+import shutil
 import subprocess
 import sys
 import textwrap
@@ -932,22 +933,42 @@ def render_card_segment(frames, span, out_path):
 SCENE_ASSETS = os.path.join(OUTPUT_DIR, "scene_assets")
 
 
-def build_scene_library():
-    """Asset library for the scene engine.
+ART_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "art", "png")
 
-    The placeholder set is built so every asset name resolves, then one
-    publishable asset is added: bg_canvas, the card system's own background,
-    so scene beats and card beats share one face. Only ART_FREE scenes are
-    allowed to run, so no placeholder art can reach a published frame.
+
+def build_scene_library():
+    """Asset library for the scene engine: the finished art in art/png.
+
+    placeholders.build() still runs first because it writes the manifest
+    (every asset's size and pivot). Every one of its grey placeholders is then
+    overwritten by the real PNG of the same name, and the run stops if any
+    name has no art -- so no placeholder can reach a published frame. bg_canvas
+    (the data cards' own background) is added for the art-free scenes.
     """
     import placeholders
     import visuals
+    from PIL import Image
     placeholders.build(SCENE_ASSETS)
-    visuals.canvas().convert("RGBA").save(
-        os.path.join(SCENE_ASSETS, "bg_canvas.png"))
     man_path = os.path.join(SCENE_ASSETS, "manifest.json")
     with open(man_path) as fh:
         man = json.load(fh)
+    missing = []
+    for name, entry in man.items():
+        src = os.path.join(ART_DIR, name + ".png")
+        if not os.path.exists(src):
+            missing.append(name)
+            continue
+        size = Image.open(src).size
+        if list(size) != list(entry["size"]):
+            raise SystemExit(f"art/png/{name}.png is {size}, the rig expects "
+                             f"{tuple(entry['size'])}. Re-export it at that size.")
+        shutil.copyfile(src, os.path.join(SCENE_ASSETS, entry["file"]))
+    if missing:
+        raise SystemExit(f"No finished art for {len(missing)} assets "
+                         f"({', '.join(sorted(missing)[:6])}...). Refusing to "
+                         f"publish placeholders.")
+    visuals.canvas().convert("RGBA").save(
+        os.path.join(SCENE_ASSETS, "bg_canvas.png"))
     man["bg_canvas"] = {"file": "bg_canvas.png", "pivot": [WIDTH // 2, HEIGHT // 2],
                         "size": [WIDTH, HEIGHT]}
     with open(man_path, "w") as fh:
@@ -955,37 +976,46 @@ def build_scene_library():
     return SCENE_ASSETS
 
 
-def render_scene_segment(spec, slot, out_path, assets):
-    """Render one art-free scene to exactly `slot` seconds at the pipeline FPS."""
+def render_scene_segment(spec, slot, out_path, assets, speech=()):
+    """Render one scene to exactly `slot` seconds at the pipeline FPS.
+
+    speech  (start, end) seconds, relative to the start of this segment, when
+            the narrator is actually speaking. Piper gives no word timings, so
+            a talking character's mouth moves through each measured sentence
+            and closes in the pauses between them.
+    """
     import scene as engine
     import scenes
     params = {k: v for k, v in spec.items() if k != "type"}
-    if spec["type"] not in scenes.ART_FREE:
-        raise SystemExit(f"Scene {spec['type']!r} uses placeholder artwork and "
-                         f"cannot be published. Art-free scenes: "
-                         f"{', '.join(sorted(scenes.ART_FREE))}.")
+    if spec["type"] not in scenes.PUBLISHABLE:
+        raise SystemExit(f"Scene {spec['type']!r} has no finished art. "
+                         f"Publishable: {', '.join(sorted(scenes.PUBLISHABLE))}.")
     if spec["type"] == "compare_two":
         params.setdefault("bg", "bg_canvas")
     frames = max(int(round(slot * FPS)), 2)
-    sc = scenes.CATALOGUE[spec["type"]]([], frames / FPS, **params)
+    words = [{"word": "", "start": a, "end": b} for a, b in speech if b > a]
+    sc = scenes.CATALOGUE[spec["type"]](words, frames / FPS, **params)
     sc["fps"] = FPS
+    # The engine's own caption layer would print the words in a box; the
+    # pipeline burns its own subtitles, so it goes.
+    sc["layers"] = [l for l in sc["layers"]
+                    if l.get("kind") != "caption" and l.get("id") != "caption"]
     engine.render_parallel(sc, assets, out_path, frames=frames, log=None)
     return out_path
 
 
 def validate_item(item):
     """Fail before any narration is spent: every beat needs a visual."""
+    import scenes
     for i, b in enumerate(item.get("beats") or []):
         if not (b.get("card") or b.get("scene")):
             raise SystemExit(f"Beat {i+1} has no card and no scene. Stock "
                              f"footage is gone; give it one or the other.")
         sc = b.get("scene")
-        if sc:
-            import scenes
-            if sc.get("type") not in scenes.ART_FREE:
-                raise SystemExit(f"Beat {i+1}: scene {sc.get('type')!r} is not "
-                                 f"art-free. Use one of "
-                                 f"{', '.join(sorted(scenes.ART_FREE))}.")
+        if sc and sc.get("type") not in scenes.PUBLISHABLE:
+            raise SystemExit(f"Beat {i+1}: scene {sc.get('type')!r} has no "
+                             f"finished art. Use one of "
+                             f"{', '.join(sorted(scenes.PUBLISHABLE))}.")
 
 
 def beat_slots(spans, duration):
@@ -1003,9 +1033,10 @@ def beat_slots(spans, duration):
     return [(edges[i + 1] - edges[i]) / FPS for i in range(len(spans))]
 
 
-def build_visual_plan(beats, spans, item, out_dir, duration):
-    """Every beat is a data card or an art-free scene. Nothing is fetched."""
+def build_visual_plan(beats, spans, item, out_dir, duration, parts=None):
+    """Every beat is a data card or a scene. Nothing is fetched."""
     slots = beat_slots(spans, duration)
+    seg_starts = [round(s * FPS) / FPS for s, _ in spans]
     assets = None
     plan = []
     for i, ((_, beat), slot) in enumerate(zip(beats, slots)):
@@ -1016,7 +1047,12 @@ def build_visual_plan(beats, spans, item, out_dir, duration):
             what = f"{beat['card']['type']} card"
         else:
             assets = assets or build_scene_library()
-            render_scene_segment(beat["scene"], slot, seg, assets)
+            # Sentence speech spans are relative to the beat's audio; the
+            # segment starts on the nearest whole frame to that.
+            shift = spans[i][0] - seg_starts[i]
+            speech = [(a + shift, b + shift)
+                      for a, b in ((parts or [{}] * len(beats))[i].get("sentences") or [])]
+            render_scene_segment(beat["scene"], slot, seg, assets, speech)
             what = f"{beat['scene']['type']} scene"
         plan.append({"kind": "segment", "src": seg, "slot": slot})
         print(f"  beat {i+1}: {what} ({slot:.2f}s)")
@@ -1221,7 +1257,7 @@ def main():
         spans.append((t0, t0 + p["dur"]))
         t0 += p["dur"] + gap
 
-    plan = build_visual_plan(beats, spans, item, OUTPUT_DIR, duration)
+    plan = build_visual_plan(beats, spans, item, OUTPUT_DIR, duration, parts)
 
     if CAPTIONS:
         import captions as cap

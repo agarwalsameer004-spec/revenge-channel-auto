@@ -13,7 +13,7 @@ import re
 
 CAP_STYLE = {"size": 44, "bg": [18, 20, 24, 215], "tail": 7}
 RED = [214, 58, 48, 235]
-DARK = [34, 38, 46, 240]
+DARK = [52, 74, 94, 245]      # slate: must read as a plate on the dark rooms
 PANEL = [30, 42, 52, 255]        # a step up from the card canvas (18,26,33)
 WHITE = [255, 255, 255, 255]
 AMBER = [247, 205, 70, 255]      # visuals.AMBER: the colour of the point
@@ -120,8 +120,12 @@ def _scene(bg, layers, anim, words, duration, **kw):
 
 # ------------------------------------------------------------------ scenes
 def counter_question(words, duration, label_a="IS IT THE SAME?",
-                     label_b="BIOEQUIVALENCE"):
-    """Pharmacy counter. A customer puts something down and asks."""
+                     label_b="BIOEQUIVALENCE", graph=True):
+    """Pharmacy counter. A customer puts something down and asks.
+
+    graph  draw the plasma-concentration curve top left. It is a
+           bioequivalence picture: set False for any other subject.
+    """
     layers = (person("chemist", 640, 470, talking=True)
               + person("customer", 1300, 480, facing=-1)
               + [{"id": "counter", "asset": "counter", "pos": [960, 880],
@@ -151,6 +155,9 @@ def counter_question(words, duration, label_a="IS IT THE SAME?",
          "t": [d * .61, d * .92], "ease": "out"},
     ] + slide_in("lab1", -400, 330, d * .17, d * .22, hold=d * .48) \
       + slide_in("lab2", 2300, 1560, d * .49, d * .54)
+    if not graph:
+        layers = [l for l in layers if l.get("id") != "graph"]
+        anim = [a for a in anim if a.get("layer") != "graph"]
     return _scene("bg_pharmacy", layers, anim, words, duration)
 
 
@@ -362,9 +369,14 @@ CATALOGUE = {
     "statement":        statement,
 }
 
-# Scenes that need no artwork and so can go out before any is commissioned.
-# Everything else is grey placeholder rectangles and must not be published.
+# Scenes that need no artwork at all.
 ART_FREE = {"statement", "compare_two"}
+
+# Scenes whose every asset now has finished art in art/png (Dec 2026 set).
+# data_curve is left out until it has been rendered and checked on the new
+# light bg_plain. The pipeline refuses anything not in this set.
+PUBLISHABLE = ART_FREE | {"counter_question", "desk_decision",
+                          "factory_line", "lab_test"}
 
 
 def build(name, line, **params):

@@ -26,14 +26,10 @@
           "It is in the law."
         ],
         "scene": {
-          "type": "statement",
-          "kicker": "THE COUNTER QUESTION",
-          "lines": [
-            "SAME SALT.",
-            "SAME STRENGTH.",
-            "WHY TWO PRICES?"
-          ],
-          "accent": 2
+          "type": "counter_question",
+          "label_a": "SAME SALT?",
+          "label_b": "₹40 vs ₹300",
+          "graph": false
         }
       },
       {
@@ -93,14 +89,8 @@
           "Different prices for the same scheduled medicine are completely lawful."
         ],
         "scene": {
-          "type": "statement",
-          "kicker": "DPCO 2013 · PARA 12",
-          "lines": [
-            "CEILING PRICE",
-            "= MAXIMUM",
-            "NOT A FIXED PRICE"
-          ],
-          "accent": 1
+          "type": "desk_decision",
+          "label_a": "DPCO 2013 · PARA 12"
         }
       },
       {

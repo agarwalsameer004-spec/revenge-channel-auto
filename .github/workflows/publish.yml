@@ -51,7 +51,9 @@ jobs:
           # Upload visibility. Unset -> the pipeline defaults to public.
           # Set the YT_PRIVACY secret to 'unlisted' or 'private' to hold a
           # new format back until it has been watched once.
-          YT_PRIVACY: ${{ secrets.YT_PRIVACY }}
+          # Plain value, not a secret, so anyone can see what a run will do.
+          # Change to 'public' only when a video has been watched and approved.
+          YT_PRIVACY: unlisted
           EDGE_VOICE_NAME: ${{ secrets.EDGE_VOICE_NAME }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           GOOGLE_VOICE_NAME: ${{ secrets.GOOGLE_VOICE_NAME }}

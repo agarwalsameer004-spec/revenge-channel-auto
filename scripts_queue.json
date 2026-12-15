@@ -235,5 +235,623 @@
         ]
       }
     ]
+  },
+  {
+    "id": "03-qr-code-real-or-fake",
+    "title": "Dawa Asli Hai Ya Nakli? Dabbe Ka QR Code | Schedule H2",
+    "description": "Strip asli hai ya nakli? Iska ek jawab ab dabbe par chhapa hota hai - ek QR code. Lekin har dawa par nahi. Schedule H2 kya kehta hai, code ke andar kya hota hai, 2026 mein kaun si dawayein judi, aur scan karne ke baad kya dekhna hai.\n\nSources:\n- Drugs and Cosmetics Act, 1940 - section 17B (spurious drugs)\n- G.S.R. 823(E) dated 17.11.2022 - Schedule H2, 300 brands, effective 01.08.2023\n- CDSCO FAQs on QR code, 21.07.2023\n- CDSCO - Guidance for Identification and Verification of Spurious Drugs\n- PIB, 25.06.2026 - Schedule H2 expanded to vaccines, antimicrobials, anti-cancer and NDPS drugs\n\nYeh video regulation samjhane ke liye hai. Yeh medical advice nahi hai. Apni dawa band mat kijiye aur apne aap mat badliye - apne doctor ya registered pharmacist se baat kijiye.\n\nNarration voice: hi_IN-rohan-medium (Piper), trained on the IndicTTS dataset from IIT Madras. With thanks.",
+    "used": false,
+    "thumb": {
+      "kicker": "SCHEDULE H2",
+      "number": "300 BRANDS",
+      "lines": [
+        "REAL",
+        "OR FAKE?",
+        "SCAN IT"
+      ]
+    },
+    "beats": [
+      {
+        "text": "काउंटर पर एक customer ने strip उठाई और पूछा, ये असली है या नक़ली? सवाल जायज़ है। और इसका एक जवाब अब दवा के डिब्बे पर ही छपा होता है, एक छोटा सा क्यू आर code. लेकिन हर डिब्बे पर नहीं।",
+        "subtitle": [
+          "A customer at the counter picks up a strip and asks: is this real or fake?",
+          "A fair question.",
+          "One answer is now printed on the box itself: a small QR code.",
+          "But not on every box."
+        ],
+        "scene": {
+          "type": "counter_question",
+          "label_a": "REAL OR FAKE?",
+          "label_b": "SCAN THE CODE",
+          "graph": false
+        }
+      },
+      {
+        "text": "पहले समझिए कि क़ानून नक़ली दवा किसे कहता है। क़ानून की भाषा में इसे spurious drug कहते हैं। Drugs and Cosmetics Act का section सत्रह बी चार हालात गिनाता है। दवा किसी और दवा के नाम से बनी हो, या उसकी नक़ल हो। Label पर ऐसी company का नाम हो, जो है ही नहीं। दवा पूरी या थोड़ी, किसी और चीज़ से बदल दी गई हो। या उस company की होने का दावा हो, जिसकी वो दवा है ही नहीं।",
+        "subtitle": [
+          "First, what the law calls a fake medicine.",
+          "In legal language it is a spurious drug.",
+          "Section 17B of the Drugs and Cosmetics Act lists four situations.",
+          "Made under another drug's name, or imitating it.",
+          "A label naming a manufacturer that does not exist.",
+          "Contents wholly or partly substituted.",
+          "Or claiming to come from a manufacturer whose product it is not."
+        ],
+        "card": {
+          "type": "rows",
+          "title": "SPURIOUS UNDER THE LAW - SECTION 17B",
+          "rows": [
+            {
+              "label": "Made under another drug's name, or imitates it",
+              "value": "1",
+              "colour": "WHITE"
+            },
+            {
+              "label": "Names a manufacturer that does not exist",
+              "value": "2",
+              "colour": "WHITE"
+            },
+            {
+              "label": "Contents wholly or partly substituted",
+              "value": "3",
+              "colour": "WHITE"
+            },
+            {
+              "label": "Claims a maker whose product it is not",
+              "value": "4",
+              "colour": "AMBER"
+            }
+          ]
+        }
+      },
+      {
+        "text": "अब code की बात। सत्रह नवंबर दो हज़ार बाईस को Health Ministry ने एक notification निकाला, जी एस आर आठ सौ तेईस ई। इससे Drugs Rules में शेड्यूल एच टू जुड़ा, देश के तीन सौ top brands की list। एक अगस्त दो हज़ार तेईस के बाद बने हर batch पर, इन brands को bar code या क्यू आर code छापना ज़रूरी है। Primary label पर, और वहाँ जगह कम हो, तो secondary label पर।",
+        "subtitle": [
+          "Now the code.",
+          "On the seventeenth of November 2022 the Health Ministry issued G.S.R. 823(E).",
+          "It added Schedule H2 to the Drugs Rules: a list of the country's top 300 brands.",
+          "Every batch of these brands made after the first of August 2023 must carry a bar code or QR code.",
+          "On the primary label, or the secondary label if space is short."
+        ],
+        "scene": {
+          "type": "desk_decision",
+          "label_a": "G.S.R. 823(E) · SCHEDULE H2"
+        }
+      },
+      {
+        "text": "उस code के अंदर क्या होता है? Rule में आठ चीज़ें लिखी हैं। Unique product identification code, generic name, और brand name। Manufacturer का नाम और पता। Batch number, manufacturing की तारीख़, और expiry की तारीख़। और manufacturing licence number।",
+        "subtitle": [
+          "What is inside that code?",
+          "The rule lists eight things.",
+          "A unique product identification code, the generic name and the brand name.",
+          "The manufacturer's name and address.",
+          "Batch number, date of manufacture and date of expiry.",
+          "And the manufacturing licence number."
+        ],
+        "card": {
+          "type": "number",
+          "figure": "8",
+          "caption": "DETAILS INSIDE EVERY CODE",
+          "source": "G.S.R. 823(E), 17.11.2022"
+        }
+      },
+      {
+        "text": "अब वो बात जो ज़्यादातर लोग नहीं जानते। ये rule हर दवा पर नहीं था। सिर्फ़ तीन सौ brands पर। India में हज़ारों brands बिकते हैं। तो किसी strip पर code नहीं है, इसका मतलब ये नहीं कि वो नक़ली है।",
+        "subtitle": [
+          "Now the part most people do not know.",
+          "This rule did not cover every medicine.",
+          "Only 300 brands.",
+          "India sells thousands of brands.",
+          "So a strip without a code is not, by that alone, a fake."
+        ],
+        "scene": {
+          "type": "statement",
+          "lines": [
+            "NO CODE",
+            "DOES NOT MEAN",
+            "FAKE"
+          ],
+          "accent": 2,
+          "kicker": "SCHEDULE H2 · 300 BRANDS"
+        }
+      },
+      {
+        "text": "और अब ये दायरा बढ़ रहा है। पच्चीस जून दो हज़ार छब्बीस को Health Ministry ने बताया कि शेड्यूल एच टू में अब सारे vaccines, सारी antimicrobials, सारी anti-cancer दवाएँ, और NDPS Act वाली narcotic और psychotropic दवाएँ भी जोड़ी गई हैं। Vaccines, NDPS और anti-cancer दवाओं के लिए तारीख़ है, एक जुलाई दो हज़ार सत्ताईस। Antimicrobials के लिए, एक जुलाई दो हज़ार अट्ठाईस। और code में अब नौवीं चीज़ भी होगी, excipients की details।",
+        "subtitle": [
+          "And now the net is widening.",
+          "On the twenty-fifth of June 2026 the Health Ministry said Schedule H2 now includes all vaccines, all antimicrobials, all anti-cancer drugs, and narcotic and psychotropic drugs under the NDPS Act.",
+          "For vaccines, NDPS and anti-cancer drugs, the date is the first of July 2027.",
+          "For antimicrobials, the first of July 2028.",
+          "And the code gains a ninth item: details of excipients."
+        ],
+        "card": {
+          "type": "headlines",
+          "items": [
+            {
+              "headline": "Schedule H2 expanded - 25 June 2026",
+              "source": "PIB, Ministry of Health and Family Welfare",
+              "highlight": "25 June 2026"
+            },
+            {
+              "headline": "All vaccines, antimicrobials, anti-cancer and NDPS drugs",
+              "source": "",
+              "highlight": "All"
+            },
+            {
+              "headline": "Vaccines, NDPS, anti-cancer: from 1 July 2027",
+              "source": "",
+              "highlight": "1 July 2027"
+            },
+            {
+              "headline": "Antimicrobials: from 1 July 2028",
+              "source": "",
+              "highlight": "1 July 2028"
+            }
+          ]
+        }
+      },
+      {
+        "text": "Scan कैसे करें? CDSCO की guidance तीन steps बताती है। Label पर bar code या क्यू आर code ढूँढिए। Phone से scan कीजिए। और जो जानकारी आए, उसे पढ़िए, और डिब्बे पर छपे batch number और expiry से मिलाइए।",
+        "subtitle": [
+          "How do you scan it?",
+          "CDSCO's guidance gives three steps.",
+          "Find the bar code or QR code on the label.",
+          "Scan it with your phone.",
+          "Read what it shows, and match it with the batch number and expiry printed on the box."
+        ],
+        "card": {
+          "type": "rows",
+          "title": "CDSCO: THREE STEPS",
+          "rows": [
+            {
+              "label": "Find the code on the label",
+              "value": "FIND",
+              "colour": "WHITE"
+            },
+            {
+              "label": "Scan it with a phone",
+              "value": "SCAN",
+              "colour": "WHITE"
+            },
+            {
+              "label": "Read it, match batch and expiry",
+              "value": "MATCH",
+              "colour": "AMBER"
+            }
+          ]
+        }
+      },
+      {
+        "text": "लेकिन एक बात साफ़ समझिए। Code असली दवा की guarantee नहीं है, एक check है। अगर scan की जानकारी डिब्बे से मेल न खाए, batch number अलग हो, या कुछ आए ही नहीं, तो उस pack को मत खोलिए। उसे chemist को वापस दिखाइए, या अपने State Drugs Control office को बताइए।",
+        "subtitle": [
+          "But understand one thing clearly.",
+          "A code is not a guarantee of a genuine medicine. It is a check.",
+          "If the scan does not match the box, the batch number differs, or nothing comes up, do not open that pack.",
+          "Show it to the chemist, or report it to your State Drugs Control office."
+        ],
+        "scene": {
+          "type": "statement",
+          "lines": [
+            "A CHECK,",
+            "NOT A",
+            "GUARANTEE"
+          ],
+          "accent": 2
+        }
+      },
+      {
+        "text": "तो अगली बार कोई पूछे, ये असली है या नक़ली, तो जवाब डिब्बे पर ढूँढिए। Code है, तो scan कीजिए। Code नहीं है, तो घबराइए मत, हर दवा पर ये अभी ज़रूरी नहीं है। और किसी भी शक में, अपनी दवा अपने आप बंद मत कीजिए, अपने doctor या registered pharmacist से बात कीजिए।",
+        "subtitle": [
+          "So next time someone asks whether it is real or fake, look for the answer on the box.",
+          "If there is a code, scan it.",
+          "If there is none, do not panic: it is not yet required on every medicine.",
+          "And whatever the doubt, do not stop your medicine on your own. Talk to your doctor or a registered pharmacist."
+        ],
+        "scene": {
+          "type": "counter_question",
+          "label_a": "SCAN IT",
+          "label_b": "THEN ASK",
+          "graph": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "04-red-line-schedules",
+    "title": "Dawa Ke Dabbe Pe Laal Line Kyun Hai? | Schedule H, H1, X",
+    "description": "Chemist parchi kyun maangta hai? Jawab dabbe par chhapa hai - laal line, laal Rx, laal box. Schedule H, Schedule H1 ka register, Schedule X, aur Health Ministry ka Red Line campaign.\n\nSources:\n- Drugs Rules, 1945 - Schedule H, Schedule H1, Schedule X\n- G.S.R. 588(E) dated 30.08.2013 - Schedule H1, in force from 01.03.2014\n- Schedule H1 review article, PMC4118526 - 46 items at launch\n- PIB, 28.03.2025 - Red Line awareness campaign on antimicrobial resistance\n\nYeh video regulation samjhane ke liye hai. Yeh medical advice nahi hai. Apni dawa band mat kijiye aur apne aap mat badliye - apne doctor ya registered pharmacist se baat kijiye.\n\nNarration voice: hi_IN-rohan-medium (Piper), trained on the IndicTTS dataset from IIT Madras. With thanks.",
+    "used": false,
+    "thumb": {
+      "kicker": "SCHEDULE H · H1 · X",
+      "number": "RED LINE",
+      "lines": [
+        "WHY THE",
+        "CHEMIST ASKS",
+        "FOR PARCHI"
+      ]
+    },
+    "beats": [
+      {
+        "text": "काउंटर पर customer कहता है, भैया, वही antibiotic दे दो, पिछली बार वाली। Chemist पूछता है, पर्ची है? Customer को लगता है, ये बेवजह की रुकावट है। पर ये रुकावट chemist की मर्ज़ी नहीं है। ये डिब्बे पर छपी है, एक लाल line में।",
+        "subtitle": [
+          "At the counter a customer says: just give me the same antibiotic as last time.",
+          "The chemist asks: do you have a prescription?",
+          "The customer feels it is a pointless hurdle.",
+          "But the hurdle is not the chemist's choice.",
+          "It is printed on the box, in a red line."
+        ],
+        "scene": {
+          "type": "counter_question",
+          "label_a": "WHY THE RED LINE?",
+          "label_b": "PRESCRIPTION?",
+          "graph": false
+        }
+      },
+      {
+        "text": "दवा का डिब्बा ध्यान से देखिए। कई डिब्बों पर एक खड़ी लाल line होती है। कई पर लाल रंग में आर एक्स लिखा होता है, और एक लाल box में warning। ये decoration नहीं है। ये क़ानून की भाषा है।",
+        "subtitle": [
+          "Look closely at a medicine box.",
+          "Many carry a vertical red line.",
+          "Many have Rx in red, and a warning inside a red box.",
+          "This is not decoration.",
+          "It is the language of the law."
+        ],
+        "scene": {
+          "type": "statement",
+          "lines": [
+            "RED LINE",
+            "RED Rx",
+            "RED BOX"
+          ],
+          "accent": 0,
+          "kicker": "READ THE PACK"
+        }
+      },
+      {
+        "text": "पहली category है शेड्यूल एच। ये Drugs Rules, उन्नीस सौ पैंतालीस की एक list है। इसमें लिखी दवाएँ सिर्फ़ Registered Medical Practitioner की prescription पर ही बिक सकती हैं। Label पर साफ़ लिखा होता है, बिना prescription retail में बेचना मना है।",
+        "subtitle": [
+          "The first category is Schedule H.",
+          "It is a list in the Drugs Rules, 1945.",
+          "Medicines on it may be sold only on the prescription of a Registered Medical Practitioner.",
+          "The label says plainly: not to be sold by retail without a prescription."
+        ],
+        "scene": {
+          "type": "desk_decision",
+          "label_a": "DRUGS RULES, 1945 · SCHEDULE H"
+        }
+      },
+      {
+        "text": "फिर आया शेड्यूल एच वन। तीस अगस्त दो हज़ार तेरह का notification, जी एस आर पाँच सौ अट्ठासी ई। एक मार्च दो हज़ार चौदह से लागू। शुरुआत में इसमें छियालीस दवाएँ थीं। ज़्यादातर नई पीढ़ी की antibiotics, TB की दवाएँ, और कुछ habit-forming दवाएँ।",
+        "subtitle": [
+          "Then came Schedule H1.",
+          "Notification G.S.R. 588(E), dated the thirtieth of August 2013.",
+          "In force from the first of March 2014.",
+          "At launch it listed 46 drugs.",
+          "Mostly newer antibiotics, TB medicines, and some habit-forming drugs."
+        ],
+        "card": {
+          "type": "number",
+          "figure": "46",
+          "caption": "DRUGS IN SCHEDULE H1 AT LAUNCH",
+          "source": "G.S.R. 588(E), 30.08.2013"
+        }
+      },
+      {
+        "text": "शेड्यूल एच वन की warning और सख़्त है। पहली line कहती है, इस दवा को medical advice के बिना लेना ख़तरनाक है। और chemist के लिए एक अलग register। हर sale पर doctor का नाम और पता, patient का नाम, दवा का नाम, और कितनी दी गई। ये register तीन साल तक रखना होता है, और inspection के लिए खुला रहता है।",
+        "subtitle": [
+          "The Schedule H1 warning is stricter.",
+          "Its first line says it is dangerous to take this preparation except on medical advice.",
+          "And the chemist keeps a separate register.",
+          "For every sale: the doctor's name and address, the patient's name, the drug, and the quantity.",
+          "That register is kept for three years, open for inspection."
+        ],
+        "card": {
+          "type": "rows",
+          "title": "THE SCHEDULE H1 REGISTER",
+          "rows": [
+            {
+              "label": "Prescriber's name and address",
+              "value": "LOGGED",
+              "colour": "WHITE"
+            },
+            {
+              "label": "Patient's name",
+              "value": "LOGGED",
+              "colour": "WHITE"
+            },
+            {
+              "label": "Drug name and quantity supplied",
+              "value": "LOGGED",
+              "colour": "WHITE"
+            }
+          ],
+          "total": {
+            "label": "Kept open for inspection",
+            "value": "3 YEARS",
+            "colour": "RED"
+          }
+        }
+      },
+      {
+        "text": "और सबसे सख़्त category है शेड्यूल एक्स। ये वो दवाएँ हैं जिनके ग़लत इस्तेमाल का ख़तरा सबसे ज़्यादा माना गया है। इन पर शेड्यूल एच वाले सारे rules तो लागू होते ही हैं। ऊपर से chemist को prescription की एक copy अपने पास रखनी होती है।",
+        "subtitle": [
+          "And the strictest category is Schedule X.",
+          "These are the drugs judged most open to misuse.",
+          "Every Schedule H rule applies to them.",
+          "On top of that, the chemist keeps a copy of the prescription."
+        ],
+        "scene": {
+          "type": "statement",
+          "lines": [
+            "SCHEDULE X",
+            "Rx COPY",
+            "KEPT BY CHEMIST"
+          ],
+          "accent": 2
+        }
+      },
+      {
+        "text": "अब वो लाल खड़ी line। ये Health Ministry का Red Line campaign है। अट्ठाईस मार्च दो हज़ार पच्चीस को Ministry ने Lok Sabha में बताया, लोग लाल खड़ी line वाली दवाएँ, antibiotics समेत, doctor की prescription के बिना इस्तेमाल न करें। वजह है antimicrobial resistance, यानी जब ज़रूरत हो, तब antibiotic काम ही न करे।",
+        "subtitle": [
+          "Now the vertical red line.",
+          "It is the Health Ministry's Red Line campaign.",
+          "On the twenty-eighth of March 2025 the Ministry told the Lok Sabha that people should not use medicines with a vertical red line, antibiotics included, without a doctor's prescription.",
+          "The reason is antimicrobial resistance: the day you need an antibiotic, it may not work."
+        ],
+        "card": {
+          "type": "headlines",
+          "items": [
+            {
+              "headline": "Red Line awareness campaign on AMR",
+              "source": "PIB, 28 March 2025",
+              "highlight": "Red Line"
+            },
+            {
+              "headline": "Red-line medicines: not without a prescription",
+              "source": "",
+              "highlight": "not without a prescription"
+            },
+            {
+              "headline": "Antibiotics sit in Schedule H and H1",
+              "source": "",
+              "highlight": "H and H1"
+            }
+          ]
+        }
+      },
+      {
+        "text": "तो जब chemist पर्ची माँगता है, वो बदतमीज़ी नहीं कर रहा। वो वही कर रहा है जो label पर लिखा है। और जो दवा पिछली बार काम आई थी, ज़रूरी नहीं कि इस बार भी वही सही हो। ये फ़ैसला doctor का है।",
+        "subtitle": [
+          "So when the chemist asks for a prescription, that is not rudeness.",
+          "He is doing what the label says.",
+          "And the medicine that worked last time is not necessarily right this time.",
+          "That decision belongs to the doctor."
+        ],
+        "scene": {
+          "type": "counter_question",
+          "label_a": "NOT RUDENESS",
+          "label_b": "IT'S THE LABEL",
+          "graph": false
+        }
+      },
+      {
+        "text": "लाल line, लाल आर एक्स, लाल box, तीनों एक ही बात कहते हैं। ये दवा अपने आप लेने के लिए नहीं है। ये video क़ानून समझाने के लिए है, medical advice के लिए नहीं। अपनी कोई दवा अपने आप शुरू या बंद मत कीजिए, अपने doctor या registered pharmacist से बात कीजिए।",
+        "subtitle": [
+          "Red line, red Rx, red box: all three say the same thing.",
+          "This medicine is not for self-use.",
+          "This video explains the law. It is not medical advice.",
+          "Do not start or stop any medicine on your own. Talk to your doctor or a registered pharmacist."
+        ],
+        "scene": {
+          "type": "statement",
+          "lines": [
+            "RED MEANS",
+            "ASK FIRST"
+          ],
+          "accent": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "05-expiry-date",
+    "title": "Expiry Ke Baad Dawa — Zehar Ya Bekaar? | 3,005 Batches Ka Test",
+    "description": "Expiry ke baad dawa zehar ban jaati hai? Ya expiry bas company ka bahana hai? Dono galat. Expiry date asal mein kya hai, America ke Shelf Life Extension Program ke 3,005 batches ne kya dikhaya, aur phir bhi expired dawa kyun nahi leni chahiye.\n\nSources:\n- Drugs Rules, 1945 - labelling of date of manufacture and date of expiry\n- Lyon RC et al., Stability profiles of drug products extended beyond labeled expiration dates, J Pharm Sci 2006;95(7):1549-60 (PMID 16721796)\n- US FDA - Expiration Dating Extension (SLEP limited to federal stockpiles)\n\nYeh video regulation samjhane ke liye hai. Yeh medical advice nahi hai. Apni dawa band mat kijiye aur apne aap mat badliye - apne doctor ya registered pharmacist se baat kijiye.\n\nNarration voice: hi_IN-rohan-medium (Piper), trained on the IndicTTS dataset from IIT Madras. With thanks.",
+    "used": false,
+    "thumb": {
+      "kicker": "3,005 BATCHES TESTED",
+      "number": "EXPIRED?",
+      "lines": [
+        "POISON",
+        "OR USELESS?",
+        "NEITHER"
+      ]
+    },
+    "beats": [
+      {
+        "text": "काउंटर पर एक सवाल अक्सर आता है। घर में एक strip पड़ी है, expiry पिछले महीने निकल गई। फेंक दें, या चल जाएगी? ज़्यादातर लोग दो में से एक बात मानते हैं। या तो expiry के बाद दवा ज़हर बन जाती है, या expiry बस company का बहाना है। दोनों ग़लत हैं।",
+        "subtitle": [
+          "One question comes to the counter often.",
+          "A strip at home expired last month.",
+          "Throw it away, or will it do?",
+          "Most people believe one of two things.",
+          "Either a medicine turns to poison after expiry, or expiry is just the company's excuse.",
+          "Both are wrong."
+        ],
+        "scene": {
+          "type": "counter_question",
+          "label_a": "EXPIRED LAST MONTH",
+          "label_b": "STILL OK?",
+          "graph": false
+        }
+      },
+      {
+        "text": "पहले समझिए कि expiry date है क्या। Drugs Rules के तहत दवा के label पर manufacturing की तारीख़ और expiry की तारीख़ छापनी होती है। Expiry वो तारीख़ है, जब तक company ये ज़िम्मेदारी लेती है कि सही storage में दवा अपनी पूरी strength और quality पर रहेगी। ये तारीख़ stability testing से आती है, यानी दवा को तय temperature और humidity में रखकर, समय-समय पर जाँचा जाता है।",
+        "subtitle": [
+          "First, what an expiry date actually is.",
+          "Under the Drugs Rules, the label must carry the date of manufacture and the date of expiry.",
+          "Expiry is the date up to which the company stands behind the medicine's full strength and quality, if stored correctly.",
+          "That date comes from stability testing: the medicine is kept at set temperature and humidity and checked at intervals."
+        ],
+        "scene": {
+          "type": "lab_test",
+          "title": "STABILITY TESTING"
+        }
+      },
+      {
+        "text": "तो expiry एक guarantee की आख़िरी तारीख़ है। ये वो दिन नहीं है जिस दिन दवा अचानक ज़हर बन जाती है। लेकिन उसके बाद, कोई guarantee नहीं।",
+        "subtitle": [
+          "So expiry is the last day of a guarantee.",
+          "It is not the day a medicine suddenly turns to poison.",
+          "But after it, there is no guarantee."
+        ],
+        "scene": {
+          "type": "statement",
+          "lines": [
+            "THE LAST DAY",
+            "OF A",
+            "GUARANTEE"
+          ],
+          "accent": 2
+        }
+      },
+      {
+        "text": "America में एक program है, Shelf Life Extension Program। ये उन्नीस सौ छियासी से चल रहा है। वहाँ की सरकार अपने stockpile की दवाएँ फेंकने से पहले, FDA से उनकी testing करवाती है। दो हज़ार छह की एक study ने इस program का data देखा। एक सौ बाईस दवाओं के, तीन हज़ार पाँच batches।",
+        "subtitle": [
+          "America has a programme called the Shelf Life Extension Program.",
+          "It has run since 1986.",
+          "Before throwing out stockpiled medicines, the US government has the FDA test them.",
+          "A 2006 study looked at that programme's data.",
+          "3,005 batches of 122 medicines."
+        ],
+        "card": {
+          "type": "number",
+          "figure": "3,005",
+          "caption": "BATCHES OF 122 MEDICINES TESTED",
+          "source": "Lyon et al., J Pharm Sci, 2006"
+        }
+      },
+      {
+        "text": "नतीजा चौंकाने वाला था। अठासी percent batches की shelf life कम से कम एक साल बढ़ा दी गई। औसतन, छियासठ महीने। लेकिन study ने ये भी लिखा कि ये बढ़त batch-दर-batch बहुत अलग थी। और बाक़ी बारह percent बढ़ाए ही नहीं गए।",
+        "subtitle": [
+          "The result was surprising.",
+          "Eighty-eight percent of batches had their shelf life extended by at least a year.",
+          "On average, by sixty-six months.",
+          "But the study also noted the extension varied widely from batch to batch.",
+          "And the other twelve percent were not extended at all."
+        ],
+        "card": {
+          "type": "compare",
+          "title": "SLEP: SHELF LIFE EXTENDED 1+ YEAR?",
+          "items": [
+            {
+              "label": "Extended at least one year",
+              "display": "88%",
+              "weight": 0.88,
+              "colour": "AMBER"
+            },
+            {
+              "label": "Not extended",
+              "display": "12%",
+              "weight": 0.12,
+              "colour": "WHITE"
+            }
+          ]
+        }
+      },
+      {
+        "text": "तो क्या expired दवा ले सकते हैं? नहीं। और वजह समझिए। वो batches सरकारी गोदामों में, control की हुई condition में रखे थे, और हर batch lab में test हुआ था। आपकी strip ने गर्मी देखी है, नमी देखी है, शायद गाड़ी का dashboard भी। उसे test करने की कोई lab आपके पास नहीं है। FDA ख़ुद कहता है, ये program सिर्फ़ federal stockpile के लिए है।",
+        "subtitle": [
+          "So can you take an expired medicine?",
+          "No.",
+          "Understand why.",
+          "Those batches sat in government stores under controlled conditions, and every batch was tested in a lab.",
+          "Your strip has seen heat, humidity, maybe a car dashboard.",
+          "You have no lab to test it.",
+          "The FDA itself says the programme is for federal stockpiles only."
+        ],
+        "card": {
+          "type": "rows",
+          "title": "THEIR STOCKPILE vs YOUR STRIP",
+          "rows": [
+            {
+              "label": "Stockpile storage",
+              "value": "CONTROLLED",
+              "colour": "WHITE"
+            },
+            {
+              "label": "Stockpile testing",
+              "value": "BY BATCH",
+              "colour": "WHITE"
+            },
+            {
+              "label": "Your strip's storage",
+              "value": "UNKNOWN",
+              "colour": "AMBER"
+            },
+            {
+              "label": "Your strip's testing",
+              "value": "NONE",
+              "colour": "AMBER"
+            }
+          ],
+          "total": {
+            "label": "SLEP is for",
+            "value": "FEDERAL ONLY",
+            "colour": "RED"
+          }
+        }
+      },
+      {
+        "text": "एक और बात, जो लोग अक्सर भूल जाते हैं। डिब्बे पर छपी expiry बंद pack की होती है। Syrup की bottle या eye drops एक बार खुल जाएँ, तो कई के label पर लिखा होता है कि खोलने के बाद कितने दिन में ख़त्म करनी है। वो तारीख़ डिब्बे वाली expiry से बहुत पहले आ सकती है।",
+        "subtitle": [
+          "One more thing people often forget.",
+          "The expiry on the box is for a sealed pack.",
+          "Once a syrup bottle or eye drops are opened, many labels say how many days to finish them in.",
+          "That date can come well before the expiry on the box."
+        ],
+        "scene": {
+          "type": "statement",
+          "lines": [
+            "OPENED?",
+            "NEW CLOCK"
+          ],
+          "accent": 1,
+          "kicker": "READ THE LABEL"
+        }
+      },
+      {
+        "text": "तो दोनों बातें गिर गईं। Expiry के बाद दवा अचानक ज़हर बन जाती है, ये myth है। Expiry बस company का बहाना है, ये भी myth है। सच इन दोनों के बीच में है।",
+        "subtitle": [
+          "So both beliefs fall.",
+          "That a medicine turns to poison after expiry is a myth.",
+          "That expiry is just the company's excuse is a myth too.",
+          "The truth sits between them."
+        ],
+        "scene": {
+          "type": "compare_two",
+          "left": "TURNS TO POISON",
+          "right": "COMPANY'S EXCUSE",
+          "left_figure": "MYTH",
+          "right_figure": "MYTH",
+          "verdict": "A GUARANTEE THAT ENDS"
+        }
+      },
+      {
+        "text": "तो अगली बार strip उठाएँ, तो पहले तारीख़ देखिए। Expiry निकल गई हो, तो वो दवा मत लीजिए। और अगर ग़लती से expired दवा ले ली है, तो घबराइए मत, अपने doctor या registered pharmacist को बताइए। ये video दवा की तारीख़ समझाने के लिए है, medical advice के लिए नहीं।",
+        "subtitle": [
+          "So next time you pick up a strip, check the date first.",
+          "If it has expired, do not take it.",
+          "And if you took an expired one by mistake, do not panic. Tell your doctor or a registered pharmacist.",
+          "This video explains medicine dates. It is not medical advice."
+        ],
+        "scene": {
+          "type": "counter_question",
+          "label_a": "CHECK THE DATE",
+          "label_b": "THEN ASK",
+          "graph": false
+        }
+      }
+    ]
   }
 ]

@@ -1,13 +1,11 @@
 name: Publish YouTube Video
 
 on:
-  # SCHEDULE HELD. Manual phase: videos are built and reviewed one at a time
-  # before anything is allowed to publish on its own. While these lines stay
-  # commented out nothing can auto-publish, so the unresolved "Commit updated
-  # queue" bug cannot cause a duplicate upload.
-  # To resume twice-weekly publishing, uncomment the two lines below.
-  # schedule:
-  #   - cron: '0 10 * * 2,5'
+  # Twice weekly: Tuesday and Friday at 10:00 UTC (3:30 PM IST).
+  # Resumed 15 Dec 2026 with four scripts in the queue. To hold publishing
+  # again, comment out the two lines below.
+  schedule:
+    - cron: '0 10 * * 2,5'
   workflow_dispatch: {}
 
 # The final step pushes the updated queue back to the repo. Without this the
@@ -52,8 +50,9 @@ jobs:
           # Set the YT_PRIVACY secret to 'unlisted' or 'private' to hold a
           # new format back until it has been watched once.
           # Plain value, not a secret, so anyone can see what a run will do.
-          # Change to 'public' only when a video has been watched and approved.
-          YT_PRIVACY: unlisted
+          # Must be 'public' while the schedule is on: a non-public run leaves
+          # the script unmarked, so the next run would upload it again.
+          YT_PRIVACY: public
           EDGE_VOICE_NAME: ${{ secrets.EDGE_VOICE_NAME }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           GOOGLE_VOICE_NAME: ${{ secrets.GOOGLE_VOICE_NAME }}
@@ -72,4 +71,12 @@ jobs:
           git config user.email "actions@github.com"
           git add scripts_queue.json
           git commit -m "Mark script as published" || echo "nothing to commit"
-          git push
+          # main can move while a run builds (a queue edit, say). A plain push
+          # is then rejected and the script stays unmarked, which is how run 27
+          # uploaded without marking its script. Rebase onto main and retry.
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 10
+          done
+          echo "Could not push the updated queue; the next run would repeat this video." >&2
+          exit 1

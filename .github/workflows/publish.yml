@@ -1,11 +1,14 @@
 name: Publish YouTube Video
 
 on:
-  # Twice weekly: Tuesday and Friday at 10:00 UTC (3:30 PM IST).
-  # Resumed 15 Dec 2026 with four scripts in the queue. To hold publishing
-  # again, comment out the two lines below.
+  # The cron only BUILDS and uploads; YouTube decides when a video goes
+  # public (see PUBLISH_DAYS below). GitHub has started this repo's scheduled
+  # runs 7-20 hours late, so the runs sit about 36 hours ahead of each
+  # release: Monday and Thursday at 00:17 UTC (5:47 AM IST), off the hour
+  # because top-of-the-hour schedules are the ones GitHub delays most.
+  # To hold publishing, comment out the two lines below.
   schedule:
-    - cron: '0 10 * * 2,5'
+    - cron: '17 0 * * 1,4'
   workflow_dispatch: {}
 
 # The final step pushes the updated queue back to the repo. Without this the
@@ -53,6 +56,11 @@ jobs:
           # Must be 'public' while the schedule is on: a non-public run leaves
           # the script unmarked, so the next run would upload it again.
           YT_PRIVACY: public
+          # Release slots: uploaded private, made public by YouTube at
+          # PUBLISH_TIME_IST on these weekdays (Mon=0, so 1,4 = Tue, Fri).
+          # 6 PM IST sits just ahead of India's 7-10 PM evening viewing peak.
+          PUBLISH_DAYS: '1,4'
+          PUBLISH_TIME_IST: '18:00'
           EDGE_VOICE_NAME: ${{ secrets.EDGE_VOICE_NAME }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           GOOGLE_VOICE_NAME: ${{ secrets.GOOGLE_VOICE_NAME }}

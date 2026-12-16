@@ -69,6 +69,21 @@ YT_PRIVACY = os.environ.get("YT_PRIVACY", "public").strip().lower()
 if YT_PRIVACY not in ("public", "unlisted", "private"):
     YT_PRIVACY = "public"
 
+# Release slots. GitHub's cron has started runs 7-20 hours late on this repo,
+# so the cron cannot decide when a video goes public. Instead a public run
+# uploads the video as PRIVATE with a YouTube publishAt time, and YouTube
+# itself releases it at the next free slot. Days are Python weekdays (Mon=0),
+# the time is IST. Leave PUBLISH_DAYS empty to upload public immediately.
+PUBLISH_DAYS = [int(d) for d in
+                os.environ.get("PUBLISH_DAYS", "").replace(" ", "").split(",")
+                if d != ""]
+PUBLISH_TIME_IST = os.environ.get("PUBLISH_TIME_IST", "18:00").strip()
+# A slot closer than this when the upload finishes is skipped for the next.
+PUBLISH_MIN_LEAD_HOURS = float(os.environ.get("PUBLISH_MIN_LEAD_HOURS", "2"))
+# If the next free slot is further away than this, the run has nothing to do
+# (the slot is already filled by an earlier run) and stops without uploading.
+PUBLISH_MAX_AHEAD_DAYS = float(os.environ.get("PUBLISH_MAX_AHEAD_DAYS", "4"))
+
 GOOGLE_TTS_API_KEY = os.environ.get("GOOGLE_TTS_API_KEY", "").strip()
 GOOGLE_VOICE_NAME = os.environ.get("GOOGLE_VOICE_NAME", "").strip()
 
@@ -97,12 +112,58 @@ def load_next_script():
     raise SystemExit("No unused scripts left in scripts_queue.json — add more.")
 
 
-def mark_used(item, queue):
+def mark_used(item, queue, video_id=None, publish_at=None):
     for q in queue:
         if q["id"] == item["id"]:
             q["used"] = True
+            if video_id:
+                q["video_id"] = video_id
+            if publish_at:
+                q["publish_at"] = publish_at
     with open(QUEUE_FILE, "w") as f:
-        json.dump(queue, f, indent=2)
+        json.dump(queue, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
+
+def _ist():
+    import datetime as dt
+    return dt.timezone(dt.timedelta(hours=5, minutes=30))
+
+
+def next_publish_slot(queue, now=None):
+    """The next free release slot, as an aware UTC datetime, or None.
+
+    Free means: on a PUBLISH_DAYS weekday at PUBLISH_TIME_IST, at least
+    PUBLISH_MIN_LEAD_HOURS from now, and later than every slot already taken
+    by a used script. Taking the slot after the last one taken means two late
+    runs can never put two videos in the same slot.
+    """
+    import datetime as dt
+    if not PUBLISH_DAYS:
+        return None
+    now = now or dt.datetime.now(dt.timezone.utc)
+    earliest = now + dt.timedelta(hours=PUBLISH_MIN_LEAD_HOURS)
+    for q in queue:
+        if q.get("used") and q.get("publish_at"):
+            taken = dt.datetime.fromisoformat(
+                q["publish_at"].replace("Z", "+00:00"))
+            if taken >= earliest:
+                earliest = taken + dt.timedelta(minutes=1)
+    hh, mm = (int(x) for x in PUBLISH_TIME_IST.split(":"))
+    day = earliest.astimezone(_ist()).date()
+    for k in range(15):
+        d = day + dt.timedelta(days=k)
+        if d.weekday() not in PUBLISH_DAYS:
+            continue
+        slot = dt.datetime(d.year, d.month, d.day, hh, mm, tzinfo=_ist())
+        if slot >= earliest:
+            return slot.astimezone(dt.timezone.utc)
+    return None
+
+
+def slot_text(slot):
+    return slot.astimezone(_ist()).strftime("%a %d %b %Y, %H:%M IST")
 
 
 def script_beats(item):
@@ -1179,7 +1240,8 @@ def make_thumbnail(title, out_path, spec=None):
 # upload
 # --------------------------------------------------------------------------- #
 
-def upload_to_youtube(video_path, thumb_path, title, description):
+def upload_to_youtube(video_path, thumb_path, title, description,
+                      publish_at=None):
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
     from googleapiclient.http import MediaFileUpload
@@ -1207,6 +1269,11 @@ def upload_to_youtube(video_path, thumb_path, title, description):
                     "categoryId": "22"},
         "status": {"privacyStatus": YT_PRIVACY, "selfDeclaredMadeForKids": False},
     }
+    if publish_at:
+        # YouTube accepts publishAt only on a private video; at that time it
+        # flips the video to public by itself.
+        body["status"]["privacyStatus"] = "private"
+        body["status"]["publishAt"] = publish_at
     response = yt.videos().insert(
         part="snippet,status", body=body,
         media_body=MediaFileUpload(video_path, chunksize=-1, resumable=True),
@@ -1230,6 +1297,17 @@ def upload_to_youtube(video_path, thumb_path, title, description):
 def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     item, queue = load_next_script()
+    scheduled = YT_PRIVACY == "public" and bool(PUBLISH_DAYS)
+    if scheduled:
+        import datetime as dt
+        slot = next_publish_slot(queue)
+        now = dt.datetime.now(dt.timezone.utc)
+        if slot is None or slot - now > dt.timedelta(days=PUBLISH_MAX_AHEAD_DAYS):
+            print("Next release slot is already filled "
+                  f"({slot_text(slot) if slot else 'none found'} is the next "
+                  "free one). Nothing to upload on this run.")
+            return
+        print(f"Release slot for this video: {slot_text(slot)}")
     audio_path = os.path.join(OUTPUT_DIR,
                               "voice.wav" if TTS_PROVIDER == "piper" else "voice.mp3")
     video_path = os.path.join(OUTPUT_DIR, "final.mp4")
@@ -1337,10 +1415,23 @@ def main():
     if os.environ.get("NO_UPLOAD") == "1":
         print("  NO_UPLOAD=1: built, not uploaded")
         return
+    publish_at = None
+    if scheduled:
+        # Re-read the slot now the build is done: the lead time counts from
+        # the upload, not from the start of the run.
+        slot = next_publish_slot(queue)
+        if slot is None:
+            raise SystemExit("No release slot found in the next two weeks. "
+                             "Check PUBLISH_DAYS and PUBLISH_TIME_IST.")
+        publish_at = slot.strftime("%Y-%m-%dT%H:%M:%SZ")
     video_id = upload_to_youtube(video_path, thumb_path,
-                                 item["title"], item.get("description", ""))
-    if YT_PRIVACY == "public":
-        mark_used(item, queue)
+                                 item["title"], item.get("description", ""),
+                                 publish_at=publish_at)
+    if scheduled:
+        mark_used(item, queue, video_id, publish_at)
+        print(f"Scheduled: goes public {slot_text(slot)}")
+    elif YT_PRIVACY == "public":
+        mark_used(item, queue, video_id)
     else:
         print(f"  {YT_PRIVACY} run: script left in the queue for the real publish")
     print(f"Uploaded ({YT_PRIVACY}): https://youtu.be/{video_id}")

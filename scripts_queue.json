@@ -3,7 +3,7 @@
     "id": "02-same-salt-different-price",
     "title": "₹40 ya ₹300 — Ek Hi Salt, Do Alag Daam? | DPCO 2013",
     "description": "Ek hi salt, ek hi strength — phir daam alag kyun? Iska jawab quality mein nahi, law mein hai. DPCO 2013 ka ceiling price formula, scheduled vs non-scheduled medicines, aur wo 8% wholesaler margin jo asal mein law mein hai hi nahi.\n\nSources:\n- Drugs (Prices Control) Order 2013 - paras 4(1), 7, 8(1), 12(1), 20(1)\n- NLEM 2022 notified as Schedule-I: S.O. 5249(E) dated 11.11.2022\n- PIB PRID 1858931 (13.09.2022) - NLEM 2022 announced with 384 medicines\n- Dept of Pharmaceuticals Annual Report 2025-26, Table 7.1\n- S.O. 5690(E) dated 17.10.2026 - 30% trade margin cap, effective 09.11.2026\n- Order dated 27.02.2019 / PIB PRID 1566632 - 2019 pilot, 42 drugs\n\nYeh video regulation samjhane ke liye hai. Yeh medical advice nahi hai. Apni dawa band mat kijiye aur apne aap mat badliye - apne doctor ya registered pharmacist se baat kijiye.\n\nNarration voice: hi_IN-rohan-medium (Piper), trained on the IndicTTS dataset from IIT Madras. With thanks.",
-    "used": false,
+    "used": true,
     "thumb": {
       "kicker": "DPCO 2013",
       "number": "₹40 vs ₹300",
@@ -234,7 +234,9 @@
           "This is here to explain regulation, not to change a prescription."
         ]
       }
-    ]
+    ],
+    "video_id": "bBfDPx5L6OI",
+    "publish_at": "2026-12-18T12:30:00Z"
   },
   {
     "id": "03-qr-code-real-or-fake",

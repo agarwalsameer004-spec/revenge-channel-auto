@@ -855,5 +855,587 @@
         }
       }
     ]
+  },
+  {
+    "id": "06-medicine-disposal",
+    "title": "Expired Dawa Kahan Phenkein? | CDSCO Ki 17 Dawaon Wali Flush List",
+    "description": "Expired ya bachi hui dawa ka kya karein? Kooda, toilet, ya kuch aur? CDSCO ki guidance mein 17 dawaon ki ek flush list hai, aur baaki dawaon ke liye take-back ka raasta. Chemist ke liye bhi niyam hai.\n\nSources:\n- CDSCO, Guidance document on disposal of expired/unused drugs (WI/01/DCC-P-25), Annexure D flush list\n- Down To Earth, 18 Jun 2025 - guidance sent to state drug controllers; Kerala nPROUD take-back programme (Dec 2024)\n\nYeh video regulation samjhane ke liye hai. Yeh medical advice nahi hai. Apni dawa band mat kijiye aur apne aap mat badliye - apne doctor ya registered pharmacist se baat kijiye.\n\nNarration voice: hi_IN-rohan-medium (Piper), trained on the IndicTTS dataset from IIT Madras. With thanks.",
+    "used": false,
+    "thumb": {
+      "kicker": "CDSCO FLUSH LIST",
+      "number": "17",
+      "lines": [
+        "MEDICINES",
+        "TO FLUSH,",
+        "NOT BIN"
+      ]
+    },
+    "beats": [
+      {
+        "text": "Expiry वाली दवा नहीं लेनी, ये तो साफ़ है। लेकिन फिर उसका करें क्या? ज़्यादातर घरों में जवाब एक ही है, कूड़ेदान। या फिर toilet। आज देखते हैं कि देश का drug regulator इस पर क्या कहता है।",
+        "subtitle": [
+          "Do not take an expired medicine. That much is clear.",
+          "But then what do you do with it?",
+          "In most homes the answer is the same: the dustbin.",
+          "Or the toilet.",
+          "Today, what the country's drug regulator says about it."
+        ],
+        "scene": {
+          "type": "counter_question",
+          "label_a": "EXPIRED STRIP",
+          "label_b": "BIN OR TOILET?",
+          "graph": false
+        }
+      },
+      {
+        "text": "CDSCO, यानी Central Drugs Standard Control Organisation, ने एक guidance document निकाला है। नाम है, expired और unused दवाओं का disposal। दो हज़ार पच्चीस में इसे राज्यों के drug controllers को भेजा गया।",
+        "subtitle": [
+          "CDSCO, the Central Drugs Standard Control Organisation, has issued a guidance document.",
+          "Its subject: disposal of expired and unused medicines.",
+          "In 2025 it was sent to the drug controllers of the states."
+        ],
+        "scene": {
+          "type": "statement",
+          "lines": [
+            "CDSCO",
+            "DISPOSAL",
+            "GUIDANCE"
+          ],
+          "accent": 1,
+          "kicker": "EXPIRED AND UNUSED DRUGS"
+        }
+      },
+      {
+        "text": "ये guidance क्यों ज़रूरी है? Guidance ख़ुद कहती है कि बिना सोचे फेंकी गई दवा, मिट्टी और पानी तक पहुँचती है। ख़ासकर antibiotics। लापरवाही से फेंके गए antibiotics, drug resistance का ख़तरा बढ़ाते हैं, यानी ऐसे germs जिन पर दवा असर करना छोड़ दे।",
+        "subtitle": [
+          "Why does this guidance matter?",
+          "The guidance itself says carelessly thrown medicines reach soil and water.",
+          "Especially antibiotics.",
+          "Antibiotics thrown away carelessly raise the risk of drug resistance: germs that medicines stop working on."
+        ],
+        "scene": {
+          "type": "statement",
+          "lines": [
+            "INTO SOIL",
+            "INTO WATER"
+          ],
+          "accent": 1,
+          "kicker": "CARELESS DISPOSAL"
+        }
+      },
+      {
+        "text": "अब वो बात जो सबसे ज़्यादा चौंकाती है। इस guidance में एक list है, सत्रह दवाओं की। इन दवाओं के लिए सलाह है, इन्हें toilet या sink में बहा दीजिए।",
+        "subtitle": [
+          "Now the part that surprises people most.",
+          "This guidance has a list of seventeen medicines.",
+          "For these, the advice is to flush them down a toilet or sink."
+        ],
+        "card": {
+          "type": "number",
+          "figure": "17",
+          "caption": "MEDICINES ON THE FLUSH LIST",
+          "source": "CDSCO guidance, Annexure D"
+        }
+      },
+      {
+        "text": "ये ज़्यादातर तेज़ painkillers, नींद और घबराहट की दवाएँ, और stimulants हैं। जैसे fentanyl, morphine, tramadol और diazepam। वजह guidance में साफ़ लिखी है। ये दवाएँ उस इंसान के अलावा किसी और ने ले लीं, जिसके लिए लिखी गई थीं, तो कई बार एक dose भी जानलेवा हो सकता है। ये ख़तरा घर के लोगों और पालतू जानवरों, दोनों के लिए है।",
+        "subtitle": [
+          "Most are strong painkillers, sedatives and stimulants.",
+          "Fentanyl, morphine, tramadol and diazepam, for example.",
+          "The guidance states the reason plainly.",
+          "If someone other than the patient they were prescribed for takes them, sometimes even one dose can be fatal.",
+          "The risk is to people and pets in the home."
+        ],
+        "card": {
+          "type": "rows",
+          "title": "ON THE FLUSH LIST (4 OF 17)",
+          "rows": [
+            {
+              "label": "Fentanyl",
+              "value": "FLUSH",
+              "colour": "WHITE"
+            },
+            {
+              "label": "Morphine",
+              "value": "FLUSH",
+              "colour": "WHITE"
+            },
+            {
+              "label": "Tramadol",
+              "value": "FLUSH",
+              "colour": "WHITE"
+            },
+            {
+              "label": "Diazepam",
+              "value": "FLUSH",
+              "colour": "WHITE"
+            }
+          ],
+          "total": {
+            "label": "Why",
+            "value": "ONE DOSE RISK",
+            "colour": "RED"
+          }
+        }
+      },
+      {
+        "text": "लेकिन ध्यान दीजिए। ये बात सिर्फ़ इसी list के लिए है। हर दवा toilet में बहाना, इस guidance की सलाह नहीं है। बाक़ी दवाओं के लिए रास्ता अलग है।",
+        "subtitle": [
+          "But note this.",
+          "This applies only to this list.",
+          "Flushing every medicine is not what this guidance advises.",
+          "Other medicines take a different route."
+        ],
+        "scene": {
+          "type": "compare_two",
+          "left": "THE 17",
+          "right": "EVERYTHING ELSE",
+          "left_figure": "FLUSH",
+          "right_figure": "TAKE-BACK",
+          "verdict": "NOT A RULE FOR ALL"
+        }
+      },
+      {
+        "text": "वो रास्ता है drug take-back। Guidance कहती है कि राज्य का drug control department और chemists की associations, मिलकर take-back sites शुरू कर सकते हैं। वहाँ लोग अपनी expired और बची हुई दवाएँ जमा करा सकते हैं। फिर licensed agency उन्हें सही तरीके से नष्ट करती है। Kerala में ऐसा एक program, दिसंबर दो हज़ार चौबीस से चल रहा है।",
+        "subtitle": [
+          "That route is drug take-back.",
+          "The guidance says state drug control departments and chemists' associations can jointly start take-back sites.",
+          "People can drop off their expired and leftover medicines there.",
+          "A licensed agency then destroys them properly.",
+          "Kerala has run one such programme since December 2024."
+        ],
+        "scene": {
+          "type": "desk_decision",
+          "label_a": "TAKE-BACK SITE"
+        }
+      },
+      {
+        "text": "और chemist की तरफ़ भी नियम है। Guidance के हिसाब से, retailer को expired stock, expiry के तीस दिन के अंदर, supplier या company को लौटाना होता है, और इसका record रखना होता है। Wholesaler और company, अपने ख़रीदारों से expired दवा वापस लेते हैं।",
+        "subtitle": [
+          "There is a rule on the chemist's side too.",
+          "Under the guidance, a retailer must return expired stock to the supplier or company within thirty days of expiry, and keep a record.",
+          "Wholesalers and companies take expired medicines back from those they sold to."
+        ],
+        "card": {
+          "type": "rows",
+          "title": "WHO DOES WHAT",
+          "rows": [
+            {
+              "label": "Retailer",
+              "value": "RETURN IN 30 DAYS",
+              "colour": "WHITE"
+            },
+            {
+              "label": "Wholesaler",
+              "value": "TAKES IT BACK",
+              "colour": "WHITE"
+            },
+            {
+              "label": "Company",
+              "value": "TAKES IT BACK",
+              "colour": "WHITE"
+            }
+          ],
+          "total": {
+            "label": "You at home",
+            "value": "TAKE-BACK SITE",
+            "colour": "GREEN"
+          }
+        }
+      },
+      {
+        "text": "तो अगली बार दवाओं की सफ़ाई करें, तो पहले देखिए कि कोई दवा इन सत्रह में तो नहीं। अपने शहर में take-back की सुविधा है या नहीं, अपने chemist से पूछिए। और जब तक दवा घर में है, बच्चों की पहुँच से दूर रखिए। ये video दवा के disposal के नियम समझाने के लिए है, medical advice के लिए नहीं।",
+        "subtitle": [
+          "So next time you clear out medicines, first check whether any is among these seventeen.",
+          "Ask your chemist whether your town has a take-back option.",
+          "And while a medicine is at home, keep it out of children's reach.",
+          "This video explains disposal rules. It is not medical advice."
+        ],
+        "scene": {
+          "type": "counter_question",
+          "label_a": "CHECK THE LIST",
+          "label_b": "ASK YOUR CHEMIST",
+          "graph": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "07-medicine-storage",
+    "title": "Dawa Kahan Rakhein? | Gaadi Mein 1 Ghante Mein +22°C",
+    "description": "Dabbe pe expiry sab padhte hain, storage ki line koi nahi. Expiry ka waada usi storage par tika hai. Dhoop mein khadi gaadi, bathroom cabinet, aur strip kaatne ki aadat - dawa ke liye kya matlab hai.\n\nSources:\n- WHO, Stability conditions for WHO Member States by Region (updated March 2021) - India long-term condition 30°C\n- McLaren C, Null J, Quinn J. Heat stress from enclosed vehicles. Pediatrics, July 2005 (Stanford summary: +40°F in an hour, ~80% in the first 30 minutes, cracked windows made little difference)\n\nYeh video regulation samjhane ke liye hai. Yeh medical advice nahi hai. Apni dawa band mat kijiye aur apne aap mat badliye - apne doctor ya registered pharmacist se baat kijiye.\n\nNarration voice: hi_IN-rohan-medium (Piper), trained on the IndicTTS dataset from IIT Madras. With thanks.",
+    "used": false,
+    "thumb": {
+      "kicker": "PARKED CAR, 1 HOUR",
+      "number": "+22°C",
+      "lines": [
+        "WHERE",
+        "YOUR MEDICINE",
+        "REALLY LIVES"
+      ]
+    },
+    "beats": [
+      {
+        "text": "दवा ख़रीदते समय हम expiry देखते हैं। लेकिन उसी डिब्बे पर एक और line होती है, जिसे लगभग कोई नहीं पढ़ता। कई दवाओं पर लिखा होता है, तीस डिग्री से नीचे रखें। रोशनी और नमी से बचाएँ।",
+        "subtitle": [
+          "When buying a medicine, we check the expiry.",
+          "But the same box has another line almost nobody reads.",
+          "Many medicines say: store below 30°C.",
+          "Protect from light and moisture."
+        ],
+        "scene": {
+          "type": "counter_question",
+          "label_a": "EXPIRY: READ",
+          "label_b": "STORAGE: SKIPPED",
+          "graph": false
+        }
+      },
+      {
+        "text": "ये line सजावट नहीं है। Expiry की तारीख़ इसी शर्त पर टिकी है। Company stability testing करती है, यानी दवा को तय गर्मी और नमी में रखकर जाँचती है। और expiry का वादा, उसी storage के लिए होता है जो label पर लिखा है।",
+        "subtitle": [
+          "That line is not decoration.",
+          "The expiry date rests on it.",
+          "The company runs stability testing: it keeps the medicine at set heat and humidity and checks it.",
+          "And the expiry promise holds only for the storage printed on the label."
+        ],
+        "scene": {
+          "type": "lab_test",
+          "title": "STABILITY TESTING"
+        }
+      },
+      {
+        "text": "WHO की एक table में, हर सदस्य देश के लिए long-term testing की condition दी गई है। India के लिए तापमान है, तीस डिग्री। यानी India के लिए testing, गर्म मौसम को मानकर ही होती है, पर उस गर्मी की भी एक हद है।",
+        "subtitle": [
+          "A WHO table gives the long-term testing condition for every member country.",
+          "For India the temperature is 30°C.",
+          "So testing for India assumes a hot climate, but that heat has a limit too."
+        ],
+        "card": {
+          "type": "number",
+          "figure": "30°C",
+          "caption": "INDIA'S LONG-TERM TEST TEMPERATURE",
+          "source": "WHO stability conditions table, 2021"
+        }
+      },
+      {
+        "text": "अब सोचिए, आपकी दवा असल में कहाँ रहती है। दो हज़ार पाँच की एक study ने, धूप में खड़ी गाड़ियों का तापमान नापा। एक घंटे में अंदर का तापमान, औसतन लगभग बाईस डिग्री Celsius बढ़ गया। उन दिनों बाहर का तापमान, बाईस से छत्तीस डिग्री के बीच था।",
+        "subtitle": [
+          "Now think about where your medicine actually lives.",
+          "A 2005 study measured the temperature inside cars parked in the sun.",
+          "Within an hour, the inside got hotter by about 22°C on average.",
+          "On those days it was 22 to 36°C outside."
+        ],
+        "card": {
+          "type": "number",
+          "figure": "+22°C",
+          "caption": "INSIDE A PARKED CAR, WITHIN ONE HOUR",
+          "source": "Pediatrics, July 2005"
+        }
+      },
+      {
+        "text": "इस बढ़त का लगभग अस्सी percent, पहले आधे घंटे में ही आ गया। खिड़की थोड़ी खुली छोड़ने से, कोई ख़ास फ़र्क़ नहीं पड़ा। मतलब, थोड़ी देर के लिए खड़ी गाड़ी भी, बहुत जल्दी गर्म होती है।",
+        "subtitle": [
+          "About eighty percent of that rise came in the first half hour.",
+          "Leaving a window slightly open made little difference.",
+          "So even a car parked for a short while heats up very fast."
+        ],
+        "card": {
+          "type": "compare",
+          "title": "WHEN THE HEAT CAME",
+          "items": [
+            {
+              "label": "First 30 minutes",
+              "display": "80%",
+              "weight": 0.8,
+              "colour": "RED"
+            },
+            {
+              "label": "Next 30 minutes",
+              "display": "20%",
+              "weight": 0.2,
+              "colour": "WHITE"
+            }
+          ]
+        }
+      },
+      {
+        "text": "दूसरी आम जगह है bathroom का cabinet। नहाने के बाद वहाँ भाप और नमी भरी रहती है, और label कहता है नमी से बचाएँ। रसोई में चूल्हे के पास, और धूप वाली खिड़की पर भी, यही दिक़्क़त है।",
+        "subtitle": [
+          "The other common spot is the bathroom cabinet.",
+          "After a bath it fills with steam and damp, and the label says protect from moisture.",
+          "Next to the kitchen stove, and on a sunny windowsill, the problem is the same."
+        ],
+        "card": {
+          "type": "rows",
+          "title": "WHERE MEDICINES OFTEN SIT",
+          "rows": [
+            {
+              "label": "Parked car",
+              "value": "HEAT",
+              "colour": "RED"
+            },
+            {
+              "label": "Bathroom cabinet",
+              "value": "STEAM, DAMP",
+              "colour": "AMBER"
+            },
+            {
+              "label": "Near the stove",
+              "value": "HEAT",
+              "colour": "AMBER"
+            },
+            {
+              "label": "Sunny window",
+              "value": "HEAT, LIGHT",
+              "colour": "AMBER"
+            }
+          ]
+        }
+      },
+      {
+        "text": "एक और आदत। लोग strip काटकर, या गोलियाँ निकालकर, किसी डिब्बी में रख लेते हैं। लेकिन foil और डिब्बा, दवा को रोशनी और नमी से बचाने के लिए ही होते हैं। और डिब्बी में न दवा का नाम रहता है, न expiry।",
+        "subtitle": [
+          "One more habit.",
+          "People cut strips, or pop out tablets, and keep them in some little box.",
+          "But the foil and the carton are there to protect the medicine from light and moisture.",
+          "And a little box carries neither the medicine's name nor its expiry."
+        ],
+        "scene": {
+          "type": "statement",
+          "lines": [
+            "KEEP IT",
+            "IN ITS",
+            "OWN PACK"
+          ],
+          "accent": 2
+        }
+      },
+      {
+        "text": "कुछ दवाओं के label पर, fridge में रखने का निर्देश होता है। वहाँ भी label ही पढ़िए। कई पर साफ़ लिखा होता है, freeze मत कीजिए। यानी fridge में, पर freezer में नहीं।",
+        "subtitle": [
+          "Some medicines say on the label to keep them in the fridge.",
+          "There too, read the label.",
+          "Many clearly say: do not freeze.",
+          "That means the fridge, not the freezer."
+        ],
+        "scene": {
+          "type": "statement",
+          "lines": [
+            "FRIDGE",
+            "IS NOT",
+            "FREEZER"
+          ],
+          "accent": 2,
+          "kicker": "READ THE LABEL"
+        }
+      },
+      {
+        "text": "तो आज ही अपनी दवाओं की जगह देखिए। गाड़ी, bathroom और धूप से दूर, ठंडी और सूखी जगह, बच्चों की पहुँच से बाहर। और किसी दवा के storage पर शक हो, तो अपने doctor या registered pharmacist से पूछिए। ये video दवा का label समझाने के लिए है, medical advice के लिए नहीं।",
+        "subtitle": [
+          "So check where your medicines are kept, today.",
+          "Away from the car, the bathroom and the sun, somewhere cool and dry, out of children's reach.",
+          "And if you are unsure how to store a medicine, ask your doctor or a registered pharmacist.",
+          "This video explains medicine labels. It is not medical advice."
+        ],
+        "scene": {
+          "type": "counter_question",
+          "label_a": "COOL, DRY, DARK",
+          "label_b": "ASK IF UNSURE",
+          "graph": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "08-report-side-effects",
+    "title": "Dawa Ka Side Effect Hua? Seedha Sarkar Ko Batayein | PvPI 1800-180-3024",
+    "description": "Dawa ke baad chakatte, chakkar, ya kuch ajeeb? Doctor ko bataiye, aur PvPI ko report kijiye. Patient khud bhi report kar sakta hai, toll-free number par, 10 bhashaon mein.\n\nSources:\n- Indian Pharmacopoeia Commission, PvPI profile (19 Sep 2025) - operational July 2010; 1,075 ADR monitoring centres (started with 22); India 8th largest reporter\n- IPC, PvPI FAQ - consumer reporting form; suspected reactions, known or unknown, serious or not\n- NCC-PvPI letter to State/UT Drugs Controllers, 19 Aug 2025 - QR code and toll-free number at every pharmacy\n- IPC, helpline 1800-180-3024 IVR - 10 languages, Mon-Fri 9:00 AM to 5:30 PM, voicemail after hours\n\nYeh video regulation samjhane ke liye hai. Yeh medical advice nahi hai. Apni dawa band mat kijiye aur apne aap mat badliye - apne doctor ya registered pharmacist se baat kijiye.\n\nNarration voice: hi_IN-rohan-medium (Piper), trained on the IndicTTS dataset from IIT Madras. With thanks.",
+    "used": false,
+    "thumb": {
+      "kicker": "PvPI TOLL-FREE",
+      "number": "SIDE EFFECT?",
+      "lines": [
+        "REPORT IT",
+        "YOURSELF",
+        "1800-180-3024"
+      ]
+    },
+    "beats": [
+      {
+        "text": "दवा लेने के बाद, किसी को चकत्ते हो गए। किसी को चक्कर आने लगे। ज़्यादातर लोग doctor को बताते हैं, और बात वहीं ख़त्म हो जाती है। लेकिन एक सरकारी system है, जो ऐसी हर report का इंतज़ार करता है। और उसमें आप ख़ुद, सीधे report कर सकते हैं।",
+        "subtitle": [
+          "After taking a medicine, someone gets a rash.",
+          "Someone else gets dizzy.",
+          "Most people tell the doctor, and it ends there.",
+          "But there is a government system that waits for every such report.",
+          "And you can report to it yourself, directly."
+        ],
+        "scene": {
+          "type": "counter_question",
+          "label_a": "RASH AFTER A MEDICINE",
+          "label_b": "WHO TO TELL?",
+          "graph": false
+        }
+      },
+      {
+        "text": "उसका नाम है, Pharmacovigilance Programme of India, यानी PvPI। ये जुलाई दो हज़ार दस में शुरू हुआ। आज इसे Indian Pharmacopoeia Commission चलाता है, Ghaziabad से।",
+        "subtitle": [
+          "It is called the Pharmacovigilance Programme of India, PvPI.",
+          "It began in July 2010.",
+          "Today the Indian Pharmacopoeia Commission runs it, from Ghaziabad."
+        ],
+        "scene": {
+          "type": "statement",
+          "lines": [
+            "PvPI",
+            "SINCE",
+            "JULY 2010"
+          ],
+          "accent": 0,
+          "kicker": "DRUG SAFETY WATCH"
+        }
+      },
+      {
+        "text": "ये क्यों ज़रूरी है? कोई भी दवा बाज़ार में आने से पहले, सीमित लोगों पर test होती है। कुछ दुर्लभ side effects, बहुत सारे लोगों के लेने के बाद ही सामने आते हैं। उन्हें पकड़ने का तरीक़ा है, लोगों की reports।",
+        "subtitle": [
+          "Why does it matter?",
+          "Before any medicine reaches the market, it is tested on a limited number of people.",
+          "Some rare side effects only show up after very many people have taken it.",
+          "The way to catch them is people's reports."
+        ],
+        "scene": {
+          "type": "compare_two",
+          "left": "BEFORE LAUNCH",
+          "right": "AFTER LAUNCH",
+          "left_figure": "FEW",
+          "right_figure": "MANY",
+          "verdict": "RARE EFFECTS SHOW LATER"
+        }
+      },
+      {
+        "text": "इसके लिए देश भर में, ADR monitoring centres हैं, यानी side effects की reports जमा करने वाले केंद्र। सितंबर दो हज़ार पच्चीस तक, इनकी गिनती एक हज़ार पचहत्तर थी। शुरुआत सिर्फ़ बाईस से हुई थी। और ऐसी reports भेजने में, India दुनिया में आठवें नंबर पर है।",
+        "subtitle": [
+          "For this there are ADR monitoring centres across the country: centres that collect side-effect reports.",
+          "By September 2025 there were 1,075 of them.",
+          "It started with just twenty-two.",
+          "And India ranks eighth in the world for sending such reports."
+        ],
+        "card": {
+          "type": "compare",
+          "title": "ADR MONITORING CENTRES",
+          "items": [
+            {
+              "label": "At the start",
+              "display": "22",
+              "weight": 0.02,
+              "colour": "WHITE"
+            },
+            {
+              "label": "By Sep 2025",
+              "display": "1,075",
+              "weight": 1.0,
+              "colour": "GREEN"
+            }
+          ]
+        }
+      },
+      {
+        "text": "सबसे ज़रूरी बात। Report करने के लिए doctor होना ज़रूरी नहीं। Patient या घर वाले भी report कर सकते हैं। इसके लिए consumers का एक अलग form है, Medicines Side Effect Reporting Form, जो दस भारतीय भाषाओं में है। और अगस्त दो हज़ार पच्चीस में, PvPI ने राज्यों से कहा कि हर chemist की दुकान पर, report करने का QR code और helpline नंबर लगवाया जाए।",
+        "subtitle": [
+          "The most important part.",
+          "You do not have to be a doctor to report.",
+          "Patients or family can report too.",
+          "There is a separate consumer form, the Medicines Side Effect Reporting Form, in ten Indian languages.",
+          "And in August 2025, PvPI asked the states to have every chemist shop display a QR code for reporting and the helpline number."
+        ],
+        "card": {
+          "type": "rows",
+          "title": "WAYS TO REPORT",
+          "rows": [
+            {
+              "label": "Toll-free helpline",
+              "value": "1800-180-3024",
+              "colour": "GREEN"
+            },
+            {
+              "label": "Consumer form",
+              "value": "10 LANGUAGES",
+              "colour": "WHITE"
+            },
+            {
+              "label": "QR code at chemists",
+              "value": "SCAN TO REPORT",
+              "colour": "WHITE"
+            }
+          ]
+        }
+      },
+      {
+        "text": "सबसे आसान रास्ता है toll-free helpline। नंबर है, एक आठ शून्य शून्य, एक आठ शून्य, तीन शून्य दो चार। Monday से Friday, सुबह नौ से शाम साढ़े पाँच बजे तक। ये दस भाषाओं में चलती है, हिंदी और बांग्ला समेत। समय के बाद call करें, तो voicemail छोड़ सकते हैं।",
+        "subtitle": [
+          "The easiest route is the toll-free helpline.",
+          "The number is 1800-180-3024.",
+          "Monday to Friday, 9 in the morning to 5:30 in the evening.",
+          "It runs in ten languages, including Hindi and Bengali.",
+          "Call after hours and you can leave a voicemail."
+        ],
+        "card": {
+          "type": "number",
+          "figure": "1800-180-3024",
+          "caption": "PvPI TOLL-FREE, MON TO FRI, 9 TO 5:30",
+          "source": "Indian Pharmacopoeia Commission"
+        }
+      },
+      {
+        "text": "और ये ज़रूरी नहीं कि आपको पक्का पता हो, कि तकलीफ़ दवा से ही हुई। PvPI को suspected reactions भी चाहिए। जाना-पहचाना side effect हो या नया, छोटा हो या गंभीर। Report में बताइए, कौन सी दवा ली, कब ली, और क्या हुआ।",
+        "subtitle": [
+          "And you do not need to be sure the medicine caused it.",
+          "PvPI wants suspected reactions too.",
+          "Known or new, minor or serious.",
+          "In the report, say which medicine, when you took it, and what happened."
+        ],
+        "scene": {
+          "type": "statement",
+          "lines": [
+            "SURE?",
+            "NOT NEEDED"
+          ],
+          "accent": 1,
+          "kicker": "SUSPECTED IS ENOUGH"
+        }
+      },
+      {
+        "text": "एक बात साफ़ समझिए। Report करना, इलाज नहीं है। अगर reaction गंभीर लगे, जैसे साँस लेने में दिक़्क़त या चेहरे पर सूजन, तो पहले तुरंत doctor या hospital जाइए। Report उसके बाद।",
+        "subtitle": [
+          "Understand one thing clearly.",
+          "Reporting is not treatment.",
+          "If a reaction looks serious, like trouble breathing or a swollen face, go to a doctor or hospital at once.",
+          "Report after that."
+        ],
+        "scene": {
+          "type": "compare_two",
+          "left": "SERIOUS REACTION",
+          "right": "THE REPORT",
+          "left_figure": "DOCTOR",
+          "right_figure": "AFTER",
+          "verdict": "REPORTING IS NOT TREATMENT"
+        }
+      },
+      {
+        "text": "तो अगर किसी दवा के बाद कुछ अजीब हुआ, तो चुप मत रहिए। अपने doctor या registered pharmacist को बताइए, और PvPI को report कीजिए। आपकी एक report, किसी और के लिए दवा को सुरक्षित बना सकती है। ये video drug safety का system समझाने के लिए है, medical advice के लिए नहीं।",
+        "subtitle": [
+          "So if something odd happens after a medicine, do not stay quiet.",
+          "Tell your doctor or a registered pharmacist, and report it to PvPI.",
+          "Your one report can make a medicine safer for someone else.",
+          "This video explains the drug safety system. It is not medical advice."
+        ],
+        "scene": {
+          "type": "counter_question",
+          "label_a": "SOMETHING ODD?",
+          "label_b": "REPORT IT",
+          "graph": false
+        }
+      }
+    ]
   }
 ]

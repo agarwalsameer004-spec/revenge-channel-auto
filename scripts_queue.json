@@ -242,7 +242,7 @@
     "id": "03-qr-code-real-or-fake",
     "title": "Dawa Asli Hai Ya Nakli? Dabbe Ka QR Code | Schedule H2",
     "description": "Strip asli hai ya nakli? Iska ek jawab ab dabbe par chhapa hota hai - ek QR code. Lekin har dawa par nahi. Schedule H2 kya kehta hai, code ke andar kya hota hai, 2026 mein kaun si dawayein judi, aur scan karne ke baad kya dekhna hai.\n\nSources:\n- Drugs and Cosmetics Act, 1940 - section 17B (spurious drugs)\n- G.S.R. 823(E) dated 17.11.2022 - Schedule H2, 300 brands, effective 01.08.2023\n- CDSCO FAQs on QR code, 21.07.2023\n- CDSCO - Guidance for Identification and Verification of Spurious Drugs\n- PIB, 25.06.2026 - Schedule H2 expanded to vaccines, antimicrobials, anti-cancer and NDPS drugs\n\nYeh video regulation samjhane ke liye hai. Yeh medical advice nahi hai. Apni dawa band mat kijiye aur apne aap mat badliye - apne doctor ya registered pharmacist se baat kijiye.\n\nNarration voice: hi_IN-rohan-medium (Piper), trained on the IndicTTS dataset from IIT Madras. With thanks.",
-    "used": false,
+    "used": true,
     "thumb": {
       "kicker": "SCHEDULE H2",
       "number": "300 BRANDS",
@@ -456,7 +456,9 @@
           "graph": false
         }
       }
-    ]
+    ],
+    "video_id": "Lw7DpC2DAV4",
+    "publish_at": "2026-12-22T12:30:00Z"
   },
   {
     "id": "04-red-line-schedules",

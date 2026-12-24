@@ -464,7 +464,7 @@
     "id": "04-red-line-schedules",
     "title": "Dawa Ke Dabbe Pe Laal Line Kyun Hai? | Schedule H, H1, X",
     "description": "Chemist parchi kyun maangta hai? Jawab dabbe par chhapa hai - laal line, laal Rx, laal box. Schedule H, Schedule H1 ka register, Schedule X, aur Health Ministry ka Red Line campaign.\n\nSources:\n- Drugs Rules, 1945 - Schedule H, Schedule H1, Schedule X\n- G.S.R. 588(E) dated 30.08.2013 - Schedule H1, in force from 01.03.2014\n- Schedule H1 review article, PMC4118526 - 46 items at launch\n- PIB, 28.03.2025 - Red Line awareness campaign on antimicrobial resistance\n\nYeh video regulation samjhane ke liye hai. Yeh medical advice nahi hai. Apni dawa band mat kijiye aur apne aap mat badliye - apne doctor ya registered pharmacist se baat kijiye.\n\nNarration voice: hi_IN-rohan-medium (Piper), trained on the IndicTTS dataset from IIT Madras. With thanks.",
-    "used": false,
+    "used": true,
     "thumb": {
       "kicker": "SCHEDULE H · H1 · X",
       "number": "RED LINE",
@@ -655,7 +655,9 @@
           "accent": 1
         }
       }
-    ]
+    ],
+    "video_id": "TqQZoV9m5YQ",
+    "publish_at": "2026-12-25T12:30:00Z"
   },
   {
     "id": "05-expiry-date",

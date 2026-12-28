@@ -663,7 +663,7 @@
     "id": "05-expiry-date",
     "title": "Expiry Ke Baad Dawa — Zehar Ya Bekaar? | 3,005 Batches Ka Test",
     "description": "Expiry ke baad dawa zehar ban jaati hai? Ya expiry bas company ka bahana hai? Dono galat. Expiry date asal mein kya hai, America ke Shelf Life Extension Program ke 3,005 batches ne kya dikhaya, aur phir bhi expired dawa kyun nahi leni chahiye.\n\nSources:\n- Drugs Rules, 1945 - labelling of date of manufacture and date of expiry\n- Lyon RC et al., Stability profiles of drug products extended beyond labeled expiration dates, J Pharm Sci 2006;95(7):1549-60 (PMID 16721796)\n- US FDA - Expiration Dating Extension (SLEP limited to federal stockpiles)\n\nYeh video regulation samjhane ke liye hai. Yeh medical advice nahi hai. Apni dawa band mat kijiye aur apne aap mat badliye - apne doctor ya registered pharmacist se baat kijiye.\n\nNarration voice: hi_IN-rohan-medium (Piper), trained on the IndicTTS dataset from IIT Madras. With thanks.",
-    "used": false,
+    "used": true,
     "thumb": {
       "kicker": "3,005 BATCHES TESTED",
       "number": "EXPIRED?",
@@ -858,7 +858,9 @@
           "graph": false
         }
       }
-    ]
+    ],
+    "video_id": "Trw3c9wQSzI",
+    "publish_at": "2026-12-29T12:30:00Z"
   },
   {
     "id": "06-medicine-disposal",

@@ -866,7 +866,7 @@
     "id": "06-medicine-disposal",
     "title": "Expired Dawa Kahan Phenkein? | CDSCO Ki 17 Dawaon Wali Flush List",
     "description": "Expired ya bachi hui dawa ka kya karein? Kooda, toilet, ya kuch aur? CDSCO ki guidance mein 17 dawaon ki ek flush list hai, aur baaki dawaon ke liye take-back ka raasta. Chemist ke liye bhi niyam hai.\n\nSources:\n- CDSCO, Guidance document on disposal of expired/unused drugs (WI/01/DCC-P-25), Annexure D flush list\n- Down To Earth, 18 Jun 2025 - guidance sent to state drug controllers; Kerala nPROUD take-back programme (Dec 2024)\n\nYeh video regulation samjhane ke liye hai. Yeh medical advice nahi hai. Apni dawa band mat kijiye aur apne aap mat badliye - apne doctor ya registered pharmacist se baat kijiye.\n\nNarration voice: hi_IN-rohan-medium (Piper), trained on the IndicTTS dataset from IIT Madras. With thanks.",
-    "used": false,
+    "used": true,
     "thumb": {
       "kicker": "CDSCO FLUSH LIST",
       "number": "17",
@@ -1064,7 +1064,9 @@
           "graph": false
         }
       }
-    ]
+    ],
+    "video_id": "jr3QInua6cU",
+    "publish_at": "2027-01-01T12:30:00Z"
   },
   {
     "id": "07-medicine-storage",
